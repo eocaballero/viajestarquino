@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="DATOS">
+      <rd:DataSourceID>177d47a4-265c-4cf8-b0d0-4e62b0999f8b</rd:DataSourceID>
+      <DataSourceReference>DATOS</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>9.8cm</InteractiveHeight>
+  <ReportParameters>
+    <ReportParameter Name="RPT_IMAGENES_PATH">
+      <DataType>String</DataType>
+      <Prompt>RPT_IMAGENES_PATH</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CUENTA">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>CUENTA</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <rd:DrawGrid>false</rd:DrawGrid>
+  <InteractiveWidth>21.3cm</InteractiveWidth>
+  <rd:GridSpacing>0.1cm</rd:GridSpacing>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <LeftMargin>1cm</LeftMargin>
+  <rd:ReportID>621d5d24-885d-40e0-b33e-ef9189f5f961</rd:ReportID>
+  <PageWidth>21.3cm</PageWidth>
+  <DataSets>
+    <DataSet Name="DATOS">
+      <Fields>
+        <Field Name="CUO_ID">
+          <DataField>CUO_ID</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CUO_NUMERO">
+          <DataField>CUO_NUMERO</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CON_ANO">
+          <DataField>CON_ANO</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CUO_CODIGO">
+          <DataField>CUO_CODIGO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA">
+          <DataField>CUO_BARRA</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO1">
+          <DataField>CUO_VENCIMIENTO1</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO2">
+          <DataField>CUO_VENCIMIENTO2</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO3">
+          <DataField>CUO_VENCIMIENTO3</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE1">
+          <DataField>CUO_IMPORTE1</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE2">
+          <DataField>CUO_IMPORTE2</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE3">
+          <DataField>CUO_IMPORTE3</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="ALU_NOMBRE">
+          <DataField>ALU_NOMBRE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ALU_CUOTAS">
+          <DataField>ALU_CUOTAS</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="ALU_DNI">
+          <DataField>ALU_DNI</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="ALU_CODIGO">
+          <DataField>ALU_CODIGO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_IMAGEN1">
+          <DataField>CUO_BARRA_IMAGEN1</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_IMAGEN2">
+          <DataField>CUO_BARRA_IMAGEN2</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_IMAGEN3">
+          <DataField>CUO_BARRA_IMAGEN3</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_TEXTO">
+          <DataField>CUO_BARRA_TEXTO</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_COBRO_ESTADO">
+          <DataField>CUO_COBRO_ESTADO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DATOS</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Width>19.3cm</Width>
+  <Body>
+    <ColumnSpacing>1cm</ColumnSpacing>
+    <ReportItems>
+      <List Name="list1">
+        <ReportItems>
+          <Textbox Name="textbox21">
+            <Top>6.7cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>34</ZIndex>
+            <Left>15.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox25">
+            <Top>4.3cm</Top>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>33</ZIndex>
+            <Left>16.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox26">
+            <Top>6.7cm</Top>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>32</ZIndex>
+            <Left>18cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox28">
+            <Top>0.8cm</Top>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>31</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>15.9cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>=Parameters!CUENTA.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox29">
+            <Top>3.50582cm</Top>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>30</ZIndex>
+            <Left>15.5cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox30">
+            <Top>3.85291cm</Top>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>29</ZIndex>
+            <Left>16.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox31">
+            <Top>4.8cm</Top>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>28</ZIndex>
+            <Left>16.5cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox32">
+            <Top>5.5cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>27</ZIndex>
+            <Left>15.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox33">
+            <Top>5.5cm</Top>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>26</ZIndex>
+            <Left>18cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox34">
+            <Top>0.2cm</Top>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>25</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>15.9cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>PagoFácil</Value>
+          </Textbox>
+          <Textbox Name="textbox7">
+            <Top>6.7cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>24</ZIndex>
+            <Left>8.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox9">
+            <Top>4.3cm</Top>
+            <Width>3.6cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>23</ZIndex>
+            <Left>9.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox12">
+            <Top>6.7cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>22</ZIndex>
+            <Left>11cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox14">
+            <Top>0.8cm</Top>
+            <Width>3.3cm</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>21</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.80212cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>=Parameters!CUENTA.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox15">
+            <Top>3.50582cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>20</ZIndex>
+            <Left>8.5cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox16">
+            <Top>3.85291cm</Top>
+            <Width>3.6cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>19</ZIndex>
+            <Left>9.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox17">
+            <Top>4.8cm</Top>
+            <Width>2.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>18</ZIndex>
+            <Left>9.5cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox18">
+            <Top>5.5cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>17</ZIndex>
+            <Left>8.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox19">
+            <Top>5.5cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>16</ZIndex>
+            <Left>11cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox20">
+            <Top>0.2cm</Top>
+            <Width>3.3cm</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>15</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.8cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>PagoFácil</Value>
+          </Textbox>
+          <Image Name="image5">
+            <Sizing>Fit</Sizing>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>14</ZIndex>
+            <Left>13.30212cm</Left>
+            <Value>=Fields!CUO_BARRA_IMAGEN3.Value</Value>
+          </Image>
+          <Textbox Name="textbox4">
+            <Top>6.7cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>13</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox42">
+            <Top>4.3cm</Top>
+            <Width>3.6cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>12</ZIndex>
+            <Left>2.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Image Name="image7">
+            <Sizing>FitProportional</Sizing>
+            <Width>0.7cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>11</ZIndex>
+            <Left>14.70212cm</Left>
+            <Value>=Fields!CUO_BARRA_TEXTO.Value</Value>
+          </Image>
+          <Textbox Name="textbox6">
+            <Top>6.7cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>10</ZIndex>
+            <Left>4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Image Name="image1">
+            <Sizing>FitProportional</Sizing>
+            <Width>0.7cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>9</ZIndex>
+            <Left>7.70212cm</Left>
+            <Value>=Fields!CUO_BARRA_TEXTO.Value</Value>
+          </Image>
+          <Image Name="image2">
+            <Sizing>Fit</Sizing>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>8</ZIndex>
+            <Left>6.30212cm</Left>
+            <Value>=Fields!CUO_BARRA_IMAGEN2.Value</Value>
+          </Image>
+          <Image Name="image4">
+            <Sizing>Fit</Sizing>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>7</ZIndex>
+            <Value>=Fields!CUO_BARRA_IMAGEN1.Value</Value>
+          </Image>
+          <Textbox Name="textbox3">
+            <Top>0.8cm</Top>
+            <Width>3.3cm</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>6</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.80212cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>=Parameters!CUENTA.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox10">
+            <Top>3.50582cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>5</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox2">
+            <Top>3.85291cm</Top>
+            <Width>3.6cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>4</ZIndex>
+            <Left>2.4cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox11">
+            <Top>4.8cm</Top>
+            <Width>2.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>3</ZIndex>
+            <Left>2.5cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox24">
+            <Top>5.5cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox23">
+            <Top>5.5cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Left>4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox38">
+            <Top>0.2cm</Top>
+            <Width>3.3cm</Width>
+            <Style>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>2.8cm</Left>
+            <Height>0.63492cm</Height>
+            <Value>PagoFácil</Value>
+          </Textbox>
+        </ReportItems>
+        <Style>
+          <BackgroundImage>
+            <MIMEType>image/png</MIMEType>
+            <Source>External</Source>
+            <Value>emprender_margen1</Value>
+          </BackgroundImage>
+        </Style>
+      </List>
+    </ReportItems>
+    <Height>7.8cm</Height>
+    <Style>
+      <BackgroundImage>
+        <MIMEType>image/png</MIMEType>
+        <Source>External</Source>
+        <Value>emprender_margen1</Value>
+      </BackgroundImage>
+    </Style>
+  </Body>
+  <TopMargin>1cm</TopMargin>
+  <PageHeight>9.8cm</PageHeight>
+</Report>

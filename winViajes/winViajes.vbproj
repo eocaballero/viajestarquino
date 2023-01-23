@@ -1,0 +1,871 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{53DE91C9-1BD5-4CE1-AF2E-F8F90749F972}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>winViajes.My.MyApplication</StartupObject>
+    <RootNamespace>winViajes</RootNamespace>
+    <AssemblyName>winViajes</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>winViajes.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>winViajes.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ABMControles, Version=4.0.1.10, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ABMControles2008\ABMControles\bin\Debug\ABMControles.dll</HintPath>
+    </Reference>
+    <Reference Include="DBUtilidades, Version=4.0.1.8, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ABMControles2008\ABMControles\bin\Debug\DBUtilidades.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="MySql.Data, Version=6.7.5.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ABMControles2008\ABMControles\bin\Debug\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="DBUtilidades.Datos" />
+    <Import Include="DBUtilidades.Utilidades" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Alumnos\frmCOMISIONABLES.Designer.vb">
+      <DependentUpon>frmCOMISIONABLES.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Alumnos\frmCOMISIONABLES.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Alumnos\frmALUMNOS.Designer.vb">
+      <DependentUpon>frmALUMNOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Alumnos\frmALUMNOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASRevisar.Designer.vb">
+      <DependentUpon>frmCUOTASRevisar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASRevisar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOS_ARQUEO.designer.vb">
+      <DependentUpon>frmPRODUCTOS_ARQUEO.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOS_ARQUEO.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tipos de Contratos\frmCONTRATOS_TIPOS.Designer.vb">
+      <DependentUpon>frmCONTRATOS_TIPOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Tipos de Contratos\frmCONTRATOS_TIPOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tipos de Contratos\frmCONTRATOS_TIPOSGet.designer.vb">
+      <DependentUpon>frmCONTRATOS_TIPOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Tipos de Contratos\frmCONTRATOS_TIPOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONES.Designer.vb">
+      <DependentUpon>frmVENDEDORES_COMISIONES.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONES.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONESGet.designer.vb">
+      <DependentUpon>frmVENDEDORES_COMISIONESGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONESGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Egresos\frmVOUCHERS_EGRESOS.designer.vb">
+      <DependentUpon>frmVOUCHERS_EGRESOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Egresos\frmVOUCHERS_EGRESOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Egresos\frmVOUCHERS_EGRESOSGet.designer.vb">
+      <DependentUpon>frmVOUCHERS_EGRESOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Egresos\frmVOUCHERS_EGRESOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOS.designer.vb">
+      <DependentUpon>frmVOUCHERS_INGRESOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOSGet.designer.vb">
+      <DependentUpon>frmVOUCHERS_INGRESOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOS.designer.vb">
+      <DependentUpon>frmPRODUCTOS_EGRESOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet.designer.vb">
+      <DependentUpon>frmPRODUCTOS_EGRESOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet_PEGD.designer.vb">
+      <DependentUpon>frmPRODUCTOS_EGRESOSGet_PEGD.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet_PEGD.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOS.designer.vb">
+      <DependentUpon>frmPRODUCTOS_INGRESOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet.designer.vb">
+      <DependentUpon>frmPRODUCTOS_INGRESOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet_PIND.designer.vb">
+      <DependentUpon>frmPRODUCTOS_INGRESOSGet_PIND.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet_PIND.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOS.Designer.vb">
+      <DependentUpon>frmPRODUCTOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOSGet.designer.vb">
+      <DependentUpon>frmPRODUCTOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Productos\frmPRODUCTOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Compras\frmCOMPRAS.designer.vb">
+      <DependentUpon>frmCOMPRAS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Compras\frmCOMPRAS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Compras\frmCOMPRASGet.designer.vb">
+      <DependentUpon>frmCOMPRASGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Compras\frmCOMPRASGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Pagos\frmCOMPRAS_PAGOS.designer.vb">
+      <DependentUpon>frmCOMPRAS_PAGOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Pagos\frmCOMPRAS_PAGOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Pagos\frmCOMPRAS_PAGOSGet.designer.vb">
+      <DependentUpon>frmCOMPRAS_PAGOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Pagos\frmCOMPRAS_PAGOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORES.designer.vb">
+      <DependentUpon>frmCOMPRAS_PROVEEDORES.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORES.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORESGet.designer.vb">
+      <DependentUpon>frmCOMPRAS_PROVEEDORESGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORESGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGeneralGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAFIP.Designer.vb">
+      <DependentUpon>frmAFIP.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAFIP.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ingresos\frmINGRESOS.Designer.vb">
+      <DependentUpon>frmINGRESOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Ingresos\frmINGRESOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ingresos\frmINGRESOSGet.designer.vb">
+      <DependentUpon>frmINGRESOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Ingresos\frmINGRESOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\Pagos\frmVENDEDORES_PAGOS.Designer.vb">
+      <DependentUpon>frmVENDEDORES_PAGOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\Pagos\frmVENDEDORES_PAGOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\Pagos\frmVENDEDORES_PAGOSGet.designer.vb">
+      <DependentUpon>frmVENDEDORES_PAGOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\Pagos\frmVENDEDORES_PAGOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\frmVENDEDORES.Designer.vb">
+      <DependentUpon>frmVENDEDORES.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\frmVENDEDORES.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vendedores\frmVENDEDORESGet.designer.vb">
+      <DependentUpon>frmVENDEDORESGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vendedores\frmVENDEDORESGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSErrores.Designer.vb">
+      <DependentUpon>frmCOBROSErrores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSErrores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones_Buscar.designer.vb">
+      <DependentUpon>frmCOBROSGet_Cupones_Buscar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones_Buscar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones_Cuota.Designer.vb">
+      <DependentUpon>frmCOBROSGet_Cupones_Cuota.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones_Cuota.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGenerarDetalle.Designer.vb">
+      <DependentUpon>frmCUOTASGenerarDetalle.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGenerarDetalle.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASRefinanciar.Designer.vb">
+      <DependentUpon>frmCUOTASRefinanciar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASRefinanciar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCONFIGURACIONESGet.Designer.vb">
+      <DependentUpon>frmCONFIGURACIONESGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCONFIGURACIONESGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones.designer.vb">
+      <DependentUpon>frmCOBROSGet_Cupones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Cupones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Importe.designer.vb">
+      <DependentUpon>frmCOBROSGet_Importe.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet_Importe.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet.designer.vb">
+      <DependentUpon>frmCOBROSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Colegios\frmCOLEGIOS.Designer.vb">
+      <DependentUpon>frmCOLEGIOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Colegios\frmCOLEGIOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Colegios\frmCOLEGIOSGet.designer.vb">
+      <DependentUpon>frmCOLEGIOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Colegios\frmCOLEGIOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROS.Designer.vb">
+      <DependentUpon>frmCOBROS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pagos\frmCOBROS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGet.Designer.vb">
+      <DependentUpon>frmCUOTASGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGenerar.Designer.vb">
+      <DependentUpon>frmCUOTASGenerar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTASGenerar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTAS.Designer.vb">
+      <DependentUpon>frmCUOTAS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cuotas\frmCUOTAS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOS.Designer.vb">
+      <DependentUpon>frmCONTRATOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOSGet.Designer.vb">
+      <DependentUpon>frmCONTRATOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOSGet_ALUMNOS.designer.vb">
+      <DependentUpon>frmCONTRATOSGet_ALUMNOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Contratos\frmCONTRATOSGet_ALUMNOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGeneral.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCadenaConexion.designer.vb">
+      <DependentUpon>frmCadenaConexion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCadenaConexion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFondo.designer.vb">
+      <DependentUpon>frmFondo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmFondo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogin.designer.vb">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPrincipal.designer.vb">
+      <DependentUpon>frmPrincipal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPrincipal.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportViewer.designer.vb">
+      <DependentUpon>frmReportViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="General.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Reportes.vb" />
+    <Compile Include="Medios de Pago\frmMEDIOS_PAGOS.Designer.vb">
+      <DependentUpon>frmMEDIOS_PAGOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Medios de Pago\frmMEDIOS_PAGOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Medios de Pago\frmMEDIOS_PAGOSGet.designer.vb">
+      <DependentUpon>frmMEDIOS_PAGOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Medios de Pago\frmMEDIOS_PAGOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOS.Designer.vb">
+      <DependentUpon>frmSEGURIDAD_GRUPOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOSGet.designer.vb">
+      <DependentUpon>frmSEGURIDAD_GRUPOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_CAMBIARCLAVE.designer.vb">
+      <DependentUpon>frmSEGURIDAD_CAMBIARCLAVE.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_CAMBIARCLAVE.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOS.Designer.vb">
+      <DependentUpon>frmSEGURIDAD_USUARIOS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOSGet.designer.vb">
+      <DependentUpon>frmSEGURIDAD_USUARIOSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Vouchers\frmVOUCHERS.Designer.vb">
+      <DependentUpon>frmVOUCHERS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Vouchers\frmVOUCHERS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vouchers\Vouchers\frmVOUCHERSGet.designer.vb">
+      <DependentUpon>frmVOUCHERSGet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Vouchers\Vouchers\frmVOUCHERSGet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Alumnos\frmCOMISIONABLES.resx">
+      <DependentUpon>frmCOMISIONABLES.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Alumnos\frmALUMNOS.resx">
+      <DependentUpon>frmALUMNOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTASRevisar.resx">
+      <DependentUpon>frmCUOTASRevisar.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Productos\frmPRODUCTOS_ARQUEO.resx">
+      <DependentUpon>frmPRODUCTOS_ARQUEO.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tipos de Contratos\frmCONTRATOS_TIPOS.resx">
+      <DependentUpon>frmCONTRATOS_TIPOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tipos de Contratos\frmCONTRATOS_TIPOSGet.resx">
+      <DependentUpon>frmCONTRATOS_TIPOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONES.resx">
+      <DependentUpon>frmVENDEDORES_COMISIONES.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\Comisiones\frmVENDEDORES_COMISIONESGet.resx">
+      <DependentUpon>frmVENDEDORES_COMISIONESGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Egresos\frmVOUCHERS_EGRESOS.resx">
+      <DependentUpon>frmVOUCHERS_EGRESOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Egresos\frmVOUCHERS_EGRESOSGet.resx">
+      <DependentUpon>frmVOUCHERS_EGRESOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOS.resx">
+      <DependentUpon>frmVOUCHERS_INGRESOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Ingresos\frmVOUCHERS_INGRESOSGet.resx">
+      <DependentUpon>frmVOUCHERS_INGRESOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Egresos\frmPRODUCTOS_EGRESOS.resx">
+      <DependentUpon>frmPRODUCTOS_EGRESOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet.resx">
+      <DependentUpon>frmPRODUCTOS_EGRESOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Egresos\frmPRODUCTOS_EGRESOSGet_PEGD.resx">
+      <DependentUpon>frmPRODUCTOS_EGRESOSGet_PEGD.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Ingresos\frmPRODUCTOS_INGRESOS.resx">
+      <DependentUpon>frmPRODUCTOS_INGRESOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet.resx">
+      <DependentUpon>frmPRODUCTOS_INGRESOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Ingresos\frmPRODUCTOS_INGRESOSGet_PIND.resx">
+      <DependentUpon>frmPRODUCTOS_INGRESOSGet_PIND.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Productos\frmPRODUCTOS.resx">
+      <DependentUpon>frmPRODUCTOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Productos\Productos\frmPRODUCTOSGet.resx">
+      <DependentUpon>frmPRODUCTOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Compras\frmCOMPRAS.resx">
+      <DependentUpon>frmCOMPRAS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Compras\frmCOMPRASGet.resx">
+      <DependentUpon>frmCOMPRASGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Pagos\frmCOMPRAS_PAGOS.resx">
+      <DependentUpon>frmCOMPRAS_PAGOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Pagos\frmCOMPRAS_PAGOSGet.resx">
+      <DependentUpon>frmCOMPRAS_PAGOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORES.resx">
+      <DependentUpon>frmCOMPRAS_PROVEEDORES.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Compras\Proveedores\frmCOMPRAS_PROVEEDORESGet.resx">
+      <DependentUpon>frmCOMPRAS_PROVEEDORESGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAFIP.resx">
+      <DependentUpon>frmAFIP.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ingresos\frmINGRESOS.resx">
+      <DependentUpon>frmINGRESOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ingresos\frmINGRESOSGet.resx">
+      <DependentUpon>frmINGRESOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\Pagos\frmVENDEDORES_PAGOS.resx">
+      <DependentUpon>frmVENDEDORES_PAGOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\Pagos\frmVENDEDORES_PAGOSGet.resx">
+      <DependentUpon>frmVENDEDORES_PAGOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\frmVENDEDORES.resx">
+      <DependentUpon>frmVENDEDORES.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendedores\frmVENDEDORESGet.resx">
+      <DependentUpon>frmVENDEDORESGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSErrores.resx">
+      <DependentUpon>frmCOBROSErrores.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSGet_Cupones_Buscar.resx">
+      <DependentUpon>frmCOBROSGet_Cupones_Buscar.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSGet_Cupones_Cuota.resx">
+      <DependentUpon>frmCOBROSGet_Cupones_Cuota.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTASGenerarDetalle.resx">
+      <DependentUpon>frmCUOTASGenerarDetalle.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTASRefinanciar.resx">
+      <DependentUpon>frmCUOTASRefinanciar.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCONFIGURACIONESGet.resx">
+      <DependentUpon>frmCONFIGURACIONESGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSGet_Cupones.resx">
+      <DependentUpon>frmCOBROSGet_Cupones.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSGet_Importe.resx">
+      <DependentUpon>frmCOBROSGet_Importe.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROSGet.resx">
+      <DependentUpon>frmCOBROSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Colegios\frmCOLEGIOS.en.resx">
+      <DependentUpon>frmCOLEGIOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Colegios\frmCOLEGIOS.resx">
+      <DependentUpon>frmCOLEGIOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Colegios\frmCOLEGIOSGet.resx">
+      <DependentUpon>frmCOLEGIOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pagos\frmCOBROS.resx">
+      <DependentUpon>frmCOBROS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTASGet.resx">
+      <DependentUpon>frmCUOTASGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTASGenerar.resx">
+      <DependentUpon>frmCUOTASGenerar.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cuotas\frmCUOTAS.resx">
+      <DependentUpon>frmCUOTAS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Contratos\frmCONTRATOS.resx">
+      <DependentUpon>frmCONTRATOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Contratos\frmCONTRATOSGet.resx">
+      <DependentUpon>frmCONTRATOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Contratos\frmCONTRATOSGet_ALUMNOS.resx">
+      <DependentUpon>frmCONTRATOSGet_ALUMNOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormGeneral.resx">
+      <DependentUpon>FormGeneral.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCadenaConexion.resx">
+      <DependentUpon>frmCadenaConexion.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFondo.resx">
+      <DependentUpon>frmFondo.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogin.en.resx">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPrincipal.resx">
+      <DependentUpon>frmPrincipal.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportViewer.resx">
+      <DependentUpon>frmReportViewer.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="rptEstadoCuenta.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <EmbeddedResource Include="Medios de Pago\frmMEDIOS_PAGOS.resx">
+      <DependentUpon>frmMEDIOS_PAGOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Medios de Pago\frmMEDIOS_PAGOSGet.resx">
+      <DependentUpon>frmMEDIOS_PAGOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOS.en.resx">
+      <DependentUpon>frmSEGURIDAD_GRUPOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOS.resx">
+      <DependentUpon>frmSEGURIDAD_GRUPOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Grupos\frmSEGURIDAD_GRUPOSGet.resx">
+      <DependentUpon>frmSEGURIDAD_GRUPOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Usuarios\frmSEGURIDAD_CAMBIARCLAVE.resx">
+      <DependentUpon>frmSEGURIDAD_CAMBIARCLAVE.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOS.resx">
+      <DependentUpon>frmSEGURIDAD_USUARIOS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Seguridad\Usuarios\frmSEGURIDAD_USUARIOSGet.resx">
+      <DependentUpon>frmSEGURIDAD_USUARIOSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Vouchers\frmVOUCHERS.resx">
+      <DependentUpon>frmVOUCHERS.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vouchers\Vouchers\frmVOUCHERSGet.resx">
+      <DependentUpon>frmVOUCHERSGet.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\libViajes\libViajes.vbproj">
+      <Project>{F4A3C383-376C-42B6-921B-E7C421445385}</Project>
+      <Name>libViajes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\rptViajes\rptViajes.vbproj">
+      <Project>{F56F43F5-3107-4EAD-AF13-1F83BAED0415}</Project>
+      <Name>rptViajes</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Eliminar16_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Agregar16_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Editar16_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pesos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AgregarMulti.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\banCO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PAGOFACIL.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PAGOFACIL2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AgregarMulti1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Todos16.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Ninguno16.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\barcode.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Bajar2_16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Subir2_16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\barcode16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PDF32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PDF321.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Seguridad\Auditorias\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

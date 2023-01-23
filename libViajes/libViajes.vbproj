@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F4A3C383-376C-42B6-921B-E7C421445385}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>libViajes</RootNamespace>
+    <AssemblyName>libViajes</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>libViajes.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>libViajes.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DBUtilidades, Version=4.0.1.8, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\DBUtilidades2008\DBUtilidades\bin\Debug\DBUtilidades.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=6.7.5.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\DBUtilidades2008\DBUtilidades\bin\Debug\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="DBUtilidades.Datos" />
+    <Import Include="DBUtilidades.Utilidades" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ABMBase.vb" />
+    <Compile Include="AUXILIAR.vb" />
+    <Compile Include="COLEGIOS.vb" />
+    <Compile Include="COMPRAS.vb" />
+    <Compile Include="COMPRAS_PAGOS.vb" />
+    <Compile Include="COMPRAS_PAGOS_DETALLES.vb" />
+    <Compile Include="COMPRAS_PROVEEDORES.vb" />
+    <Compile Include="CONFIGURACIONES.vb" />
+    <Compile Include="CONTRATOS.vb" />
+    <Compile Include="ALUMNOS.vb" />
+    <Compile Include="COBROS.vb" />
+    <Compile Include="COBROS_DETALLE.vb" />
+    <Compile Include="MEDIOS_PAGOS.vb" />
+    <Compile Include="VOUCHERS.vb" />
+    <Compile Include="VOUCHERS_EGRESOS.vb" />
+    <Compile Include="VOUCHERS_INGRESOS.vb" />
+    <Compile Include="PRODUCTOS_EGRESOS.vb" />
+    <Compile Include="PRODUCTOS_EGRESOS_DETALLES.vb" />
+    <Compile Include="PRODUCTOS.vb" />
+    <Compile Include="VENDEDORES_PAGOS.vb" />
+    <Compile Include="VENDEDORES_COMISIONES.vb" />
+    <Compile Include="VENDEDORES.vb" />
+    <Compile Include="INGRESOS.vb" />
+    <Compile Include="CONTRATOS_TIPOS.vb" />
+    <Compile Include="CUOTAS.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Seguridad\SEGURIDAD_AUDITORIAS.vb" />
+    <Compile Include="Seguridad\SEGURIDAD_GRUPOS.vb" />
+    <Compile Include="Seguridad\SEGURIDAD_GRUPOSxOPCIONES.vb" />
+    <Compile Include="Seguridad\SEGURIDAD_SESION.vb" />
+    <Compile Include="Seguridad\SEGURIDAD_USUARIOS.vb" />
+    <Compile Include="Seguridad\SEGURIDAD_USUARIOSxGRUPOS.vb" />
+    <Compile Include="PRODUCTOS_INGRESOS.vb" />
+    <Compile Include="PRODUCTOS_INGRESOS_DETALLES.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

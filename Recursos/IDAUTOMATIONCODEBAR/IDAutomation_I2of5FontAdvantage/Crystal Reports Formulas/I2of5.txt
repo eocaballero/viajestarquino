@@ -1,0 +1,38 @@
+'*********************************************************************
+'*  IDAutomation Formulas for Crystal Reports 4.01
+'*  Copyright, IDAutomation.com, Inc. 2000-2004. All rights reserved.
+'*  
+'*  You may incorporate our Source Code in your application
+'*  only if you own a valid License from IDAutomation.com, Inc.
+'*  for the associated font and the copyright notices are not
+'*  removed from the source code.
+'*
+'*  Formula: I2of5 - formats output to IDAutomationI25 fonts
+'*  Tutorial: http://www.BizFonts.com/crystal/
+'*********************************************************************
+Dim DataToEncode As String
+'NOTE: I2of5 requires an even number of digits
+'Change the next line to connect to your data source; for example:
+'DataToEncode = ({Table.Field})
+DataToEncode = "12345678"
+Dim I as Number
+Dim CurrentCharNum as Number
+Dim StringLength as Number
+Dim CurrentChar as String
+Dim OnlyCorrectData as String
+Dim DataToPrint as String
+DataToEncode = RTrim(LTrim(DataToEncode))
+OnlyCorrectData = ""
+StringLength = Len(DataToEncode)
+For I = 1 To StringLength
+    If IsNumeric(Mid(DataToEncode, I, 1)) Then OnlyCorrectData = OnlyCorrectData & Mid(DataToEncode, I, 1)
+Next I
+DataToEncode = OnlyCorrectData
+If (Len(DataToEncode) Mod 2) = 1 Then DataToEncode = "0" & DataToEncode
+StringLength = Len(DataToEncode)
+For I = 1 To StringLength Step 2
+    CurrentCharNum = Val((Mid(DataToEncode, I, 2)))
+    If CurrentCharNum < 94 Then DataToPrint = DataToPrint & Chr(CurrentCharNum + 33)
+    If CurrentCharNum > 93 Then DataToPrint = DataToPrint & Chr(CurrentCharNum + 103)
+Next I
+Formula = Chr(203) & DataToPrint & Chr(204) & " "
