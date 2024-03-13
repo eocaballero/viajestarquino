@@ -117,8 +117,6 @@
         For Each drAux In pDatos.Select("ALU_TIPO <> 'INDETERMINADA'")
 
             Dim sCodigoBarras As String = ""
-            Dim sFactorBanco As String = "971397139713971397139713971397139713971397139713971397139713"
-            Dim sFactorPagoFacil As String = "13579357935793579357935793579357935793579357935793579357935793579357935793579357935793579"
             Dim nSuma As Long = 0
             Dim nChar As Long = 0
             Dim nImporte1 As Double = XDouble(drAux("CUO_IMPORTE1"), 0)
@@ -128,134 +126,68 @@
             Dim nRecargo3 As Double = ((nImporte3 / nImporte1) - 1) * 100
 
             '--------------------------------------------------------------------------
-            'CODIGO BARRAS BANCO....
-            '--------------------------------------------------------------------------
-            If pMODELO = "BANCO" Then
-
-
-                If drAux("CON_EMPRESA") = "SRL" Then
-                    sCodigoBarras += XLong(oCNF.Valor("BANCO_NUMERO2"), 0, "0000") 'codigo convenio 4
-                    sCodigoBarras += XLong(oCNF.Valor("BANCO_TIPO2"), 0, "00") 'grupo convenio 2
-                Else
-                    sCodigoBarras += XLong(oCNF.Valor("BANCO_NUMERO"), 0, "0000") 'codigo convenio 4
-                    sCodigoBarras += XLong(oCNF.Valor("BANCO_TIPO"), 0, "00") 'grupo convenio 2
-                End If
-
-                sCodigoBarras += "" & XLong(drAux("CUO_ID"), , "0000000000000000") 'referencia, el id de cuota 16
-                sCodigoBarras += "" & XDate(drAux("CUO_VENCIMIENTO1"), , , "yyMMdd") 'fecha 1º vencimiento 6
-                sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "000000000", "0000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 9
-                sCodigoBarras += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2"))).ToString("00") 'dias hasta 2º vencimiento 2
-                sCodigoBarras += CStr(XDouble(nRecargo2, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 2º vencimiento 4
-                sCodigoBarras += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3"))).ToString("00") 'dias hasta 3º vencimiento 2
-                sCodigoBarras += CStr(XDouble(nRecargo3, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 3º vencimiento 4
-
-                For nChar = 0 To 48
-                    nSuma += XLong(sCodigoBarras.Chars(nChar)) * XLong(sFactorBanco.Chars(nChar))
-                Next
-                nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-                nSuma = 10 - nSuma
-                nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-
-                sCodigoBarras += CStr(nSuma) 'digito verificador
-
-            End If
-
-
-
-            '--------------------------------------------------------------------------
-            'CODIGO BARRAS PAGOFACIL....
-            '--------------------------------------------------------------------------
-            If pMODELO = "PAGOFACIL" Then
-
-                sCodigoBarras += "1434" '4
-                sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "00000000", "000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 8
-                sCodigoBarras += "" & CDate(drAux("CUO_VENCIMIENTO1")).ToString("yy") & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), New Date(CDate(drAux("CUO_VENCIMIENTO1")).Year, 1, 1))) + 1).ToString("000") 'fecha 1º vencimiento
-
-
-
-                If drAux("CON_EMPRESA") = "SRL" Then
-                    sCodigoBarras += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA2"), "00000", "00000") 'codigo convenio 01529
-                Else
-                    sCodigoBarras += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA"), "00000", "00000") 'codigo convenio 00788
-                End If
-
-
-
-                sCodigoBarras += "9"
-                sCodigoBarras += "" & XLong(drAux("CUO_ID"), , "00000000") 'referencia, el id de cuota
-                sCodigoBarras += "0"
-
-                If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
-                    sCodigoBarras += "" & CDbl(nImporte3 - nImporte1).ToString("0000.00").Replace(",", "").Replace(".", "")
-                    sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO3")))).ToString("00")
-                Else
-                    sCodigoBarras += "" & "000000"
-                    sCodigoBarras += "" & "00"
-                End If
-
-
-                For nChar = 0 To 39
-                    nSuma += XLong(sCodigoBarras.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
-                Next
-                nSuma = Math.Floor(nSuma / 2)
-                nSuma = nSuma Mod 10
-                sCodigoBarras += CStr(nSuma) '1º digito verificador
-
-                nSuma = 0
-                For nChar = 0 To 40
-                    nSuma += XLong(sCodigoBarras.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
-                Next
-                nSuma = Math.Floor(nSuma / 2)
-                nSuma = nSuma Mod 10
-                sCodigoBarras += CStr(nSuma) '2º digito verificador
-
-            End If
-
-
-
-            '--------------------------------------------------------------------------
             'CODIGO BARRAS SIRO....
             '--------------------------------------------------------------------------
-            If pMODELO = "SIRO" Then
+            If pMODELO = "SIRO" Or pMODELO = "SIRO_METSER" Then
 
                 sCodigoBarras += "0447" '4
                 sCodigoBarras += "1" '1
 
 
                 sCodigoBarras += "" & XLong(drAux("CUO_ID"), , "00000000") '8 - referencia, el id de cuota
-                sCodigoBarras += "" & XDate(drAux("CUO_VENCIMIENTO1"), "000000", , "yyMMdd") '6 - 1º vencimiento
-                sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 1º vencimiento 8
-            
-                If Not drAux.IsNull("CUO_VENCIMIENTO2") Then
+                'sCodigoBarras += "" & XDate(drAux("CUO_VENCIMIENTO1"), "000000", , "yyMMdd") '6 - 1º vencimiento
+                'sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 1º vencimiento 8
 
-                    sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2")))).ToString("00") '2 - dias hasta 2º venc
-                    sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE2"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
+                If CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") = "0000000" Then
 
-                    If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
+                    sCodigoBarras += "000000"
+                    sCodigoBarras += "0000000"
+                    sCodigoBarras += "00"
+                    sCodigoBarras += "0000000"
+                    sCodigoBarras += "00"
+                    sCodigoBarras += "0000000"
 
-                        sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3")))).ToString("00") '2 - dias hasta 3º venc
-                        sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE3"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
+                Else
+
+                    sCodigoBarras += "" & XDate(drAux("CUO_VENCIMIENTO1"), "000000", , "yyMMdd") '6 - 1º vencimiento
+                    sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 1º vencimiento 8
+
+                    If Not drAux.IsNull("CUO_VENCIMIENTO2") Then
+
+                        sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2")))).ToString("00") '2 - dias hasta 2º venc
+                        sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE2"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
+
+                        If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
+
+                            sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3")))).ToString("00") '2 - dias hasta 3º venc
+                            sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE3"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
+
+                        Else
+
+                            sCodigoBarras += "00"
+                            sCodigoBarras += "0000000"
+
+                        End If
 
                     Else
 
                         sCodigoBarras += "00"
                         sCodigoBarras += "0000000"
 
+                        sCodigoBarras += "00"
+                        sCodigoBarras += "0000000"
+
                     End If
-
-                Else
-
-                    sCodigoBarras += "00"
-                    sCodigoBarras += "0000000"
-
-                    sCodigoBarras += "00"
-                    sCodigoBarras += "0000000"
 
                 End If
 
 
+                If pMODELO = "SIRO" Then
+                    sCodigoBarras += "5150059150" '10 - codigo de cliente en el banco (EMPRENDER)
+                Else
+                    sCodigoBarras += "5150078994" '10 - codigo de cliente en el banco (METSER)
+                End If
 
-                sCodigoBarras += "5150059150" '10 - codigo de cliente en el banco
 
                 Dim sFactorSIRO As String = "3579357935793579357935793579357935793579357935793579357935793579"
 
@@ -271,6 +203,7 @@
                 nSuma = Math.Floor(nSuma / 2)
                 nSuma = nSuma Mod 10
                 sCodigoBarras += CStr(nSuma) '1º digito verificador
+
 
                 nSuma = 0
                 nSuma += XLong(sCodigoBarras.Chars(0))
@@ -290,23 +223,9 @@
 
             drAux("CUO_BARRA_IMAGEN1") = TextoVertical(drAux("CUO_BARRA"), "IDAutomationHI25L", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
 
-            'drAux("CUO_BARRA_IMAGEN2") = drAux("CUO_BARRA_IMAGEN1") ' TextoVertical(drAux("CUO_BARRA"), "IDAutomationHI25L", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
-            'drAux("CUO_BARRA_IMAGEN2") = TextoVertical(drAux("CUO_BARRA"), "IDAutomationHI25M", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
-
-            'drAux("CUO_BARRA_IMAGEN3") = drAux("CUO_BARRA_IMAGEN1") 'TextoVertical(drAux("CUO_BARRA"), "IDAutomationHI25L", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
-            'drAux("CUO_BARRA_IMAGEN3") = TextoVertical(drAux("CUO_BARRA"), "IDAutomationHI25S", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
-
-            'drAux("CUO_BARRA_TEXTO") = TextoVertical(drAux("CUO_CODIGO"), "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
-
         Next
 
-        'If pMODELO = "BANCO" Then
-        oReporte = rptViajes.ObtenerReporte("rptChequeras2")
-        'Else
-        'oReporte = rptViajes.ObtenerReporte("rptChequerasPagoFacil")
-        'End If
-
-
+        oReporte = rptViajes.ObtenerReporte("rptChequeras2")        
         frmAux.ReportViewer1.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
         frmAux.ReportViewer1.LocalReport.LoadReportDefinition(oReporte)
         frmAux.ReportViewer1.LocalReport.EnableExternalImages = True
@@ -346,14 +265,14 @@
 
     End Function
 
-    Public Sub rptChequeraPDF(ByVal pDatos As DataTable)
+    Public Sub rptChequeraPDF(ByVal pDatos As DataTable, ByVal pMODELO As String)
 
         pDatos = New DataView(pDatos, "", "CUO_ALU_ID", DataViewRowState.CurrentRows).ToTable
 
         While pDatos.Rows.Count > 0
 
             Dim dtAlu As DataTable = New DataView(pDatos, "CUO_ALU_ID = " & pDatos.Rows(0)("CUO_ALU_ID"), "CUO_VENCIMIENTO1", DataViewRowState.CurrentRows).ToTable
-            rptChequeraPDF2(dtAlu)
+            rptChequeraPDF2(dtAlu, pMODELO)
 
             Dim drAux As DataRow
             Dim drRows() As DataRow
@@ -367,7 +286,7 @@
 
     End Sub
 
-    Private Sub rptChequeraPDF2(ByVal pDatos As DataTable)
+    Private Sub rptChequeraPDF2(ByVal pDatos As DataTable, ByVal pMODELO As String)
 
         Dim oReporte As IO.Stream
         Dim frmAux As New frmReportViewer
@@ -390,10 +309,7 @@
 
         For Each drAux In pDatos.Rows
 
-            Dim sCodigoBarrasBanco As String = ""
-            Dim sCodigoBarrasPagofacil As String = ""
-            Dim sFactorBanco As String = "971397139713971397139713971397139713971397139713971397139713"
-            Dim sFactorPagoFacil As String = "13579357935793579357935793579357935793579357935793579357935793579357935793579357935793579"
+            Dim sCodigoBarras As String = ""            
             Dim nSuma As Long = 0
             Dim nChar As Long = 0
             Dim nImporte1 As Double = XDouble(drAux("CUO_IMPORTE1"), 999999)
@@ -402,87 +318,101 @@
             Dim nRecargo2 As Double = ((nImporte2 / nImporte1) - 1) * 100
             Dim nRecargo3 As Double = ((nImporte3 / nImporte1) - 1) * 100
 
-            '--------------------------------------------------------------------------
-            'CODIGO BARRAS BANCO....
-            '--------------------------------------------------------------------------
-            If drAux("CON_EMPRESA") = "SRL" Then
-                sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_NUMERO2"), 0, "0000") 'codigo convenio 4
-                sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_TIPO2"), 0, "00") 'grupo convenio 2
+            sCodigoBarras += "0447" '4
+            sCodigoBarras += "1" '1
+            sCodigoBarras += "" & XLong(drAux("CUO_ID"), , "00000000") '8 - referencia, el id de cuota
+
+            If CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") = "0000000" Then
+
+                sCodigoBarras += "000000"
+                sCodigoBarras += "0000000"
+                sCodigoBarras += "00"
+                sCodigoBarras += "0000000"
+                sCodigoBarras += "00"
+                sCodigoBarras += "0000000"
+
             Else
-                sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_NUMERO"), 0, "0000") 'codigo convenio 4
-                sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_TIPO"), 0, "00") 'grupo convenio 2
-            End If
 
-            sCodigoBarrasBanco += "" & XLong(drAux("CUO_ID"), , "0000000000000000") 'referencia, el id de cuota 16
-            sCodigoBarrasBanco += "" & XDate(drAux("CUO_VENCIMIENTO1"), , , "yyMMdd") 'fecha 1º vencimiento 6
-            sCodigoBarrasBanco += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "000000000", "0000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 9
-            sCodigoBarrasBanco += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2"))).ToString("00") 'dias hasta 2º vencimiento 2
-            sCodigoBarrasBanco += CStr(XDouble(nRecargo2, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 2º vencimiento 4
-            sCodigoBarrasBanco += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3"))).ToString("00") 'dias hasta 3º vencimiento 2
-            sCodigoBarrasBanco += CStr(XDouble(nRecargo3, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 3º vencimiento 4
-            For nChar = 0 To 48
-                nSuma += XLong(sCodigoBarrasBanco.Chars(nChar)) * XLong(sFactorBanco.Chars(nChar))
-            Next
-            nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-            nSuma = 10 - nSuma
-            nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-            sCodigoBarrasBanco += CStr(nSuma) 'digito verificador
+                sCodigoBarras += "" & XDate(drAux("CUO_VENCIMIENTO1"), "000000", , "yyMMdd") '6 - 1º vencimiento
+                sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 1º vencimiento 8
 
+                If Not drAux.IsNull("CUO_VENCIMIENTO2") Then
 
-            '--------------------------------------------------------------------------
-            'CODIGO BARRAS PAGOFACIL....
-            '--------------------------------------------------------------------------
-            nSuma = 0
-            sCodigoBarrasPagofacil += "1434" '4
-            sCodigoBarrasPagofacil += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "00000000", "000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 8
-            sCodigoBarrasPagofacil += "" & CDate(drAux("CUO_VENCIMIENTO1")).ToString("yy") & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), New Date(CDate(drAux("CUO_VENCIMIENTO1")).Year, 1, 1))) + 1).ToString("000") 'fecha 1º vencimiento
+                    sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2")))).ToString("00") '2 - dias hasta 2º venc
+                    sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE2"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
 
+                    If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
 
-                If drAux("CON_EMPRESA") = "SRL" Then
-                    sCodigoBarrasPagofacil += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA2"), "00000", "00000") 'codigo convenio
+                        sCodigoBarras += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3")))).ToString("00") '2 - dias hasta 3º venc
+                        sCodigoBarras += "" & CStr(XDouble(drAux("CUO_IMPORTE3"), "0000000", "00000.00")).Replace(",", "").Replace(".", "") '7 - importe 2º vencimiento 8
+
+                    Else
+
+                        sCodigoBarras += "00"
+                        sCodigoBarras += "0000000"
+
+                    End If
+
                 Else
-                    sCodigoBarrasPagofacil += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA"), "00000", "00000") 'codigo convenio
+
+                    sCodigoBarras += "00"
+                    sCodigoBarras += "0000000"
+
+                    sCodigoBarras += "00"
+                    sCodigoBarras += "0000000"
+
                 End If
-                
-            
-            
-            sCodigoBarrasPagofacil += "9"
-            sCodigoBarrasPagofacil += "" & XLong(drAux("CUO_ID"), , "00000000") 'referencia, el id de cuota
-            sCodigoBarrasPagofacil += "0"
-            If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
-                sCodigoBarrasPagofacil += "" & CDbl(nImporte3 - nImporte1).ToString("0000.00").Replace(",", "").Replace(".", "")
-                sCodigoBarrasPagofacil += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO3")))).ToString("00")
-            Else
-                sCodigoBarrasPagofacil += "" & "000000"
-                sCodigoBarrasPagofacil += "" & "00"
+
             End If
-            For nChar = 0 To 39
-                nSuma += XLong(sCodigoBarrasPagofacil.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
+
+
+            If pMODELO = "SIRO" Then
+                sCodigoBarras += "5150059150" '10 - codigo de cliente en el banco (EMPRENDER)
+            Else
+                sCodigoBarras += "5150078994" '10 - codigo de cliente en el banco (METSER)
+            End If
+
+
+            Dim sFactorSIRO As String = "3579357935793579357935793579357935793579357935793579357935793579"
+
+            If sFactorSIRO = "asd" Then
+                sCodigoBarras = "0 4 4 7 1 1 2 3 4 5 6 7 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 4 5 6 7 8 9 0".Replace(" ", "")
+            End If
+
+
+            nSuma += XLong(sCodigoBarras.Chars(0))
+            For nChar = 1 To sCodigoBarras.Length - 1
+                nSuma += XLong(sCodigoBarras.Chars(nChar)) * XLong(sFactorSIRO.Chars(nChar - 1))
             Next
             nSuma = Math.Floor(nSuma / 2)
             nSuma = nSuma Mod 10
-            sCodigoBarrasPagofacil += CStr(nSuma) '1º digito verificador
+            sCodigoBarras += CStr(nSuma) '1º digito verificador
 
             nSuma = 0
-            For nChar = 0 To 40
-                nSuma += XLong(sCodigoBarrasPagofacil.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
+            nSuma += XLong(sCodigoBarras.Chars(0))
+            For nChar = 1 To sCodigoBarras.Length - 1
+                nSuma += XLong(sCodigoBarras.Chars(nChar)) * XLong(sFactorSIRO.Chars(nChar - 1))
             Next
             nSuma = Math.Floor(nSuma / 2)
             nSuma = nSuma Mod 10
-            sCodigoBarrasPagofacil += CStr(nSuma) '2º digito verificador
+            sCodigoBarras += CStr(nSuma) '2º digito verificador
 
 
-            drAux("CUO_BARRA_IMAGEN_BANCO") = TextoVertical(General.Interleaved(sCodigoBarrasBanco), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
+            drAux("CUO_BARRA_IMAGEN_BANCO") = TextoVertical(General.Interleaved(sCodigoBarras), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
 
-            drAux("CUO_BARRA_IMAGEN_PAGOFACIL") = TextoVertical(General.Interleaved(sCodigoBarrasPagofacil), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
+            drAux("CUO_BARRA_IMAGEN_PAGOFACIL") = TextoVertical(General.Interleaved(sCodigoBarras), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
 
-            drAux("CUO_BARRA_TEXTO_BANCO") = TextoVertical(sCodigoBarrasBanco, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
+            drAux("CUO_BARRA_TEXTO_BANCO") = TextoVertical(sCodigoBarras, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
 
-            drAux("CUO_BARRA_TEXTO_PAGOFACIL") = TextoVertical(sCodigoBarrasPagofacil, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
+            drAux("CUO_BARRA_TEXTO_PAGOFACIL") = TextoVertical(sCodigoBarras, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
 
         Next
 
-        oReporte = rptViajes.ObtenerReporte("rptChequerasPDF")
+        If pMODELO = "SIRO" Then
+            oReporte = rptViajes.ObtenerReporte("rptChequerasPDF")
+        Else
+            oReporte = rptViajes.ObtenerReporte("rptChequerasPDFMetSer")
+        End If
 
         frmAux.ReportViewer1.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
         frmAux.ReportViewer1.LocalReport.LoadReportDefinition(oReporte)
@@ -493,6 +423,133 @@
         frmAux.Show()
 
     End Sub
+
+    'Private Sub rptChequeraPDF2(ByVal pDatos As DataTable, ByVal pMODELO As String)
+
+    '    Dim oReporte As IO.Stream
+    '    Dim frmAux As New frmReportViewer
+    '    Dim drAux As DataRow
+
+    '    Dim oPar(1) As Microsoft.Reporting.WinForms.ReportParameter
+    '    oPar(0) = New Microsoft.Reporting.WinForms.ReportParameter("RPT_IMAGENES_PATH", Application.StartupPath.Trim("\").Replace("\", "/"))
+    '    oPar(1) = New Microsoft.Reporting.WinForms.ReportParameter("CUENTA", CStr(XString(libViajes.CONFIGURACIONES.Valor("BANCO_CUENTA"), "")))
+
+    '    pDatos = pDatos.Copy
+
+    '    If Not pDatos.Columns.Contains("CUO_CODIGO") Then
+    '        pDatos.Columns.Add("CUO_CODIGO", GetType(String))
+    '        pDatos.Columns.Add("CUO_BARRA", GetType(String))
+    '        pDatos.Columns.Add("CUO_BARRA_IMAGEN_BANCO", GetType(Byte()))
+    '        pDatos.Columns.Add("CUO_BARRA_IMAGEN_PAGOFACIL", GetType(Byte()))
+    '        pDatos.Columns.Add("CUO_BARRA_TEXTO_BANCO", GetType(Byte()))
+    '        pDatos.Columns.Add("CUO_BARRA_TEXTO_PAGOFACIL", GetType(Byte()))
+    '    End If
+
+    '    For Each drAux In pDatos.Rows
+
+    '        Dim sCodigoBarrasBanco As String = ""
+    '        Dim sCodigoBarrasPagofacil As String = ""
+    '        Dim sFactorBanco As String = "971397139713971397139713971397139713971397139713971397139713"
+    '        Dim sFactorPagoFacil As String = "13579357935793579357935793579357935793579357935793579357935793579357935793579357935793579"
+    '        Dim nSuma As Long = 0
+    '        Dim nChar As Long = 0
+    '        Dim nImporte1 As Double = XDouble(drAux("CUO_IMPORTE1"), 999999)
+    '        Dim nImporte2 As Double = XDouble(drAux("CUO_IMPORTE2"), 999999)
+    '        Dim nImporte3 As Double = XDouble(drAux("CUO_IMPORTE3"), 999999)
+    '        Dim nRecargo2 As Double = ((nImporte2 / nImporte1) - 1) * 100
+    '        Dim nRecargo3 As Double = ((nImporte3 / nImporte1) - 1) * 100
+
+    '        '--------------------------------------------------------------------------
+    '        'CODIGO BARRAS BANCO....
+    '        '--------------------------------------------------------------------------
+    '        If drAux("CON_EMPRESA") = "SRL" Then
+    '            sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_NUMERO2"), 0, "0000") 'codigo convenio 4
+    '            sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_TIPO2"), 0, "00") 'grupo convenio 2
+    '        Else
+    '            sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_NUMERO"), 0, "0000") 'codigo convenio 4
+    '            sCodigoBarrasBanco += XLong(oCNF.Valor("BANCO_TIPO"), 0, "00") 'grupo convenio 2
+    '        End If
+
+    '        sCodigoBarrasBanco += "" & XLong(drAux("CUO_ID"), , "0000000000000000") 'referencia, el id de cuota 16
+    '        sCodigoBarrasBanco += "" & XDate(drAux("CUO_VENCIMIENTO1"), , , "yyMMdd") 'fecha 1º vencimiento 6
+    '        sCodigoBarrasBanco += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "000000000", "0000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 9
+    '        sCodigoBarrasBanco += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO2"))).ToString("00") 'dias hasta 2º vencimiento 2
+    '        sCodigoBarrasBanco += CStr(XDouble(nRecargo2, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 2º vencimiento 4
+    '        sCodigoBarrasBanco += "" & Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO2"), drAux("CUO_VENCIMIENTO3"))).ToString("00") 'dias hasta 3º vencimiento 2
+    '        sCodigoBarrasBanco += CStr(XDouble(nRecargo3, 0, "00.00")).Replace(",", "").Replace(".", "") 'porcentaje recargo 3º vencimiento 4
+    '        For nChar = 0 To 48
+    '            nSuma += XLong(sCodigoBarrasBanco.Chars(nChar)) * XLong(sFactorBanco.Chars(nChar))
+    '        Next
+    '        nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
+    '        nSuma = 10 - nSuma
+    '        nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
+    '        sCodigoBarrasBanco += CStr(nSuma) 'digito verificador
+
+
+    '        '--------------------------------------------------------------------------
+    '        'CODIGO BARRAS PAGOFACIL....
+    '        '--------------------------------------------------------------------------
+    '        nSuma = 0
+    '        sCodigoBarrasPagofacil += "1434" '4
+    '        sCodigoBarrasPagofacil += "" & CStr(XDouble(drAux("CUO_IMPORTE1"), "00000000", "000000.00")).Replace(",", "").Replace(".", "") 'importe 1º vencimiento 8
+    '        sCodigoBarrasPagofacil += "" & CDate(drAux("CUO_VENCIMIENTO1")).ToString("yy") & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), New Date(CDate(drAux("CUO_VENCIMIENTO1")).Year, 1, 1))) + 1).ToString("000") 'fecha 1º vencimiento
+
+
+    '        If drAux("CON_EMPRESA") = "SRL" Then
+    '            sCodigoBarrasPagofacil += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA2"), "00000", "00000") 'codigo convenio
+    '        Else
+    '            sCodigoBarrasPagofacil += "" & XLong(oCNF.Valor("PAGOFACIL_EMPRESA"), "00000", "00000") 'codigo convenio
+    '        End If
+
+
+
+    '        sCodigoBarrasPagofacil += "9"
+    '        sCodigoBarrasPagofacil += "" & XLong(drAux("CUO_ID"), , "00000000") 'referencia, el id de cuota
+    '        sCodigoBarrasPagofacil += "0"
+    '        If Not drAux.IsNull("CUO_VENCIMIENTO3") Then
+    '            sCodigoBarrasPagofacil += "" & CDbl(nImporte3 - nImporte1).ToString("0000.00").Replace(",", "").Replace(".", "")
+    '            sCodigoBarrasPagofacil += "" & CLng(Math.Abs(DateDiff(DateInterval.Day, drAux("CUO_VENCIMIENTO1"), drAux("CUO_VENCIMIENTO3")))).ToString("00")
+    '        Else
+    '            sCodigoBarrasPagofacil += "" & "000000"
+    '            sCodigoBarrasPagofacil += "" & "00"
+    '        End If
+    '        For nChar = 0 To 39
+    '            nSuma += XLong(sCodigoBarrasPagofacil.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
+    '        Next
+    '        nSuma = Math.Floor(nSuma / 2)
+    '        nSuma = nSuma Mod 10
+    '        sCodigoBarrasPagofacil += CStr(nSuma) '1º digito verificador
+
+    '        nSuma = 0
+    '        For nChar = 0 To 40
+    '            nSuma += XLong(sCodigoBarrasPagofacil.Chars(nChar)) * XLong(sFactorPagoFacil.Chars(nChar))
+    '        Next
+    '        nSuma = Math.Floor(nSuma / 2)
+    '        nSuma = nSuma Mod 10
+    '        sCodigoBarrasPagofacil += CStr(nSuma) '2º digito verificador
+
+
+    '        drAux("CUO_BARRA_IMAGEN_BANCO") = TextoVertical(General.Interleaved(sCodigoBarrasBanco), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
+
+    '        drAux("CUO_BARRA_IMAGEN_PAGOFACIL") = TextoVertical(General.Interleaved(sCodigoBarrasPagofacil), "PF Interleaved 2 of 5", Drawing.Text.TextRenderingHint.AntiAliasGridFit, 72)
+
+    '        drAux("CUO_BARRA_TEXTO_BANCO") = TextoVertical(sCodigoBarrasBanco, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
+
+    '        drAux("CUO_BARRA_TEXTO_PAGOFACIL") = TextoVertical(sCodigoBarrasPagofacil, "Lucida Sans Unicode", Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit, 7)
+
+    '    Next
+
+    '    oReporte = rptViajes.ObtenerReporte("rptChequerasPDF")
+
+    '    frmAux.ReportViewer1.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
+    '    frmAux.ReportViewer1.LocalReport.LoadReportDefinition(oReporte)
+    '    frmAux.ReportViewer1.LocalReport.EnableExternalImages = True
+    '    frmAux.ReportViewer1.LocalReport.DataSources.Add(New Microsoft.Reporting.WinForms.ReportDataSource("DATOS", New DataView(pDatos, "CUO_COBRO_ESTADO = 'PENDIENTE'", "CUO_ALU_ID, CUO_NUMERO", DataViewRowState.CurrentRows)))
+    '    frmAux.ReportViewer1.LocalReport.SetParameters(oPar)
+
+    '    frmAux.Show()
+
+    'End Sub
 
     Public Sub rptAlumnos(ByVal pDatos As DataTable)
 

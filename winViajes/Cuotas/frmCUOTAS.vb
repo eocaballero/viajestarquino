@@ -223,8 +223,12 @@ Public Class frmCUOTAS
             dtAux.Rows.Add(CType(drRow.DataBoundItem, DataRowView).Row.ItemArray)
         Next
 
-        Reportes.rptChequera(dtAux, "SIRO", 10)
-        
+        Dim sModelo As String = frmModeloChequera.Seleccionar()
+        If sModelo <> "" Then
+            Reportes.rptChequera(dtAux, sModelo, 10)
+        End If
+
+
     End Sub
 
     Private Sub dgDatos_RowPrePaint(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewRowPrePaintEventArgs) Handles dgDatos.RowPrePaint
@@ -249,7 +253,10 @@ Public Class frmCUOTAS
             dtAux.Rows.Add(CType(drRow.DataBoundItem, DataRowView).Row.ItemArray)
         Next
 
-        Reportes.rptChequeraPDF(dtAux)
+        Dim sModelo As String = frmModeloChequera.Seleccionar()
+        If sModelo <> "" Then
+            Reportes.rptChequeraPDF(dtAux, sModelo)
+        End If
 
     End Sub
 

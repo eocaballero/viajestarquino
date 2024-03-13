@@ -521,33 +521,6 @@ Public Class frmCOBROS
 
         oDatos = oDatos.UsarThread()
 
-        'sLinea = sLineas(0)
-
-        'If sLinea.Substring(0, 1) <> "1" Then
-        '    MessageBox.Show("Formato de archivo incorrecto", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-        '    Exit Sub
-        'End If
-
-        'If sLinea.Substring(1, 4) <> XLong(oCNF.Valor("BANCO_NUMERO"), "0000", "0000") And sLinea.Substring(1, 4) <> XLong(oCNF.Valor("BANCO_NUMERO2"), "0000", "0000") Then
-        '    MessageBox.Show("Nº de convenio no válido", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-        '    Exit Sub
-        'End If
-
-        'sLinea = sLineas(sLineas.Length - 1)
-        'sLinea = sLinea.Substring(15, 16)
-        'For nChar = 0 To 15
-        '    nSuma += XLong(sLinea.Chars(nChar)) * XLong(sFactor.Chars(nChar))
-        'Next
-        'nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-        'nSuma = 10 - nSuma
-        'nSuma = XLong(Mid(CStr(nSuma), CStr(nSuma).Length))
-
-        'sLinea = sLineas(sLineas.Length - 1)
-        'If XLong(sLinea.Substring(sLinea.Length - 1)) <> nSuma Then
-        '    MessageBox.Show("Digito verificador incorrecto", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-        '    Exit Sub
-        'End If
-
         Try
             oDatos.AbrirConexion()
             oDatos.IniciarTransaccion()
@@ -566,7 +539,6 @@ Public Class frmCOBROS
                     nTotal += nImporte
 
                     drCUO = oCUO.SelID(sReferencia).Rows(0)
-
 
                     If drCUO.IsNull("CUO_ID") Then
                         sErrores += "Cuota inexistente (linea " & nLinea + 1 & ")" & vbCrLf & "----------------------------------------" & vbCrLf
@@ -623,12 +595,6 @@ Public Class frmCOBROS
                 End Try
 
             Next
-
-            'sLinea = sLineas(sLineas.Length - 1)
-            'If nTotal.ToString("0.00") <> CDbl(CDbl(sLinea.Substring(15, 16)) / 100).ToString("0.00") Then
-            '    MessageBox.Show("El importe total no coincide", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            '    Exit Sub
-            'End If
 
             oDatos.TerminarTransaccion(True, True)
 

@@ -1,0 +1,1408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="DATOS">
+      <rd:DataSourceID>177d47a4-265c-4cf8-b0d0-4e62b0999f8b</rd:DataSourceID>
+      <DataSourceReference>DATOS</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>9.8cm</InteractiveHeight>
+  <ReportParameters>
+    <ReportParameter Name="RPT_IMAGENES_PATH">
+      <DataType>String</DataType>
+      <Prompt>RPT_IMAGENES_PATH</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CUENTA">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>CUENTA</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <rd:DrawGrid>false</rd:DrawGrid>
+  <InteractiveWidth>21.3cm</InteractiveWidth>
+  <rd:GridSpacing>0.1cm</rd:GridSpacing>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <LeftMargin>1cm</LeftMargin>
+  <rd:ReportID>621d5d24-885d-40e0-b33e-ef9189f5f961</rd:ReportID>
+  <EmbeddedImages>
+    <EmbeddedImage Name="logo_metser2">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <PageWidth>21cm</PageWidth>
+  <DataSets>
+    <DataSet Name="DATOS">
+      <Fields>
+        <Field Name="CUO_ID">
+          <DataField>CUO_ID</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CUO_NUMERO">
+          <DataField>CUO_NUMERO</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CON_ANO">
+          <DataField>CON_ANO</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="CUO_CODIGO">
+          <DataField>CUO_CODIGO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA">
+          <DataField>CUO_BARRA</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO1">
+          <DataField>CUO_VENCIMIENTO1</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO2">
+          <DataField>CUO_VENCIMIENTO2</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_VENCIMIENTO3">
+          <DataField>CUO_VENCIMIENTO3</DataField>
+          <rd:TypeName>System.Date</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE1">
+          <DataField>CUO_IMPORTE1</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE2">
+          <DataField>CUO_IMPORTE2</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="CUO_IMPORTE3">
+          <DataField>CUO_IMPORTE3</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="ALU_NOMBRE">
+          <DataField>ALU_NOMBRE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ALU_CUOTAS">
+          <DataField>ALU_CUOTAS</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="ALU_DNI">
+          <DataField>ALU_DNI</DataField>
+          <rd:TypeName>System.Long</rd:TypeName>
+        </Field>
+        <Field Name="ALU_CODIGO">
+          <DataField>ALU_CODIGO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_IMAGEN_BANCO">
+          <DataField>CUO_BARRA_IMAGEN_BANCO</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_IMAGEN_PAGOFACIL">
+          <DataField>CUO_BARRA_IMAGEN_PAGOFACIL</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_TEXTO_BANCO">
+          <DataField>CUO_BARRA_TEXTO_BANCO</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_BARRA_TEXTO_PAGOFACIL">
+          <DataField>CUO_BARRA_TEXTO_PAGOFACIL</DataField>
+          <rd:TypeName>System.Object</rd:TypeName>
+        </Field>
+        <Field Name="CUO_COBRO_ESTADO">
+          <DataField>CUO_COBRO_ESTADO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DATOS</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Width>19.4cm</Width>
+  <Body>
+    <ColumnSpacing>1cm</ColumnSpacing>
+    <ReportItems>
+      <List Name="list1">
+        <ReportItems>
+          <Textbox Name="textbox21">
+            <Top>10.7cm</Top>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>97</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Value>El atraso en el pago de una cuota por mas de sesenta días o dos cuotas consecutivas facultará a la empresa a rescindir el contrato con este pasajero sin previo aviso y sin necesidad de interpelación judicial o extrajudicial previa. El pasajero tendrá derecho al reintegro del importe abonado previa deducción de los gastos de cancelación o reincorporación a la tarifa vigente en ese momento.-</Value>
+          </Textbox>
+          <Textbox Name="textbox22">
+            <Top>9.7cm</Top>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>96</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Height>1cm</Height>
+            <Value>Los precios y las formas de pago establecidas en el contrato, regirán para todos los pasajeros que se hayan incorporado por medio de la solicitud de adhesión al momento de la firma del mismo y en los plazos establecidos. Las incorporaciones al grupo se que se efectúen con posterioridad a dicho plazo, quedarán sujetas a la disponibilidad de lugar, rigiendo en este caso la tarifa y formas de pago vigentes a la fecha de reaceptación.</Value>
+          </Textbox>
+          <Textbox Name="textbox25">
+            <Top>8cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <Color>White</Color>
+              <BackgroundColor>DimGray</BackgroundColor>
+              <FontSize>4pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingTop>1pt</PaddingTop>
+            </Style>
+            <ZIndex>95</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.25cm</Height>
+            <Value>SR. CAJERO: PORFAVOR, MARQUE EL MONTO COBRADO</Value>
+          </Textbox>
+          <Textbox Name="textbox26">
+            <Top>7.4cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>94</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>3º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox27">
+            <Top>6.775cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>93</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>2º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox28">
+            <Top>6.2cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>92</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>1º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox29">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>91</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>18cm</Left>
+            <Height>0.2cm</Height>
+            <Value>D.N.I</Value>
+          </Textbox>
+          <Textbox Name="textbox30">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>90</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.9cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Código</Value>
+          </Textbox>
+          <Textbox Name="textbox31">
+            <Top>4cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>89</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.9cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Apellido y Nombre</Value>
+          </Textbox>
+          <Textbox Name="textbox32">
+            <Top>9.2cm</Top>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>88</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Height>0.35cm</Height>
+            <Value>LA ENTIDAD ACTÙA SOLAMENTE COMO AGENTE DE COBRANZA, NO ASUMIENDO NINGUNA OTRA RESPONSABILIDAD.</Value>
+          </Textbox>
+          <Textbox Name="textbox33">
+            <Top>8.7cm</Top>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>87</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Height>0.5cm</Height>
+            <Value>ESTE RECIBO SERÁ VÁLIDO CON LA FIRMA Y SELLO DEL CAJERO. EL PAGO DE ESTA CUOTA NO SIGNIFICA EL RECONOCIMIENTO DEL PAGO DE CUOTAS ANTERIORES.</Value>
+          </Textbox>
+          <Textbox Name="textbox34">
+            <Top>3.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>86</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CONSUMIDOR FINAL / CLIENTE</Value>
+          </Textbox>
+          <Textbox Name="textbox73">
+            <Top>2.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>85</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>DOCUMENTO NO VALIDO COMO FACTURA</Value>
+          </Textbox>
+          <Textbox Name="textbox74">
+            <Top>2.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>84</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>E.V.yT. LEG. 13015 / DISP. EST. 272</Value>
+          </Textbox>
+          <Textbox Name="textbox75">
+            <Top>2.5cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>83</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CUIT: 20-23611733-3</Value>
+          </Textbox>
+          <Textbox Name="textbox76">
+            <Top>2.3cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>82</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>3515502773/781/711/690  -  metsertravel@gmail.com</Value>
+          </Textbox>
+          <Textbox Name="textbox77">
+            <Top>2.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>81</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Vélez Sarsfield 318 - Provincia de Córdoba</Value>
+          </Textbox>
+          <Textbox Name="textbox78">
+            <Top>1.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>80</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>0.2cm</Height>
+            <Value>METSER TRAVEL de Claudio Tarquino</Value>
+          </Textbox>
+          <Textbox Name="textbox79">
+            <Top>7.4cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>79</ZIndex>
+            <Left>16cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox80">
+            <Top>6.8cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>78</ZIndex>
+            <Left>16cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox81">
+            <Top>4.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>77</ZIndex>
+            <Left>18cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox82">
+            <Top>7.4cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>76</ZIndex>
+            <Left>17.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox83">
+            <Top>6.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>75</ZIndex>
+            <Left>17.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox84">
+            <Top>4.20582cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>74</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox85">
+            <Top>4.8cm</Top>
+            <Width>3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>73</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox86">
+            <Top>5.5cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>72</ZIndex>
+            <Left>14.9cm</Left>
+            <Height>0.4cm</Height>
+            <Value>="Cuota Nº: " &amp; Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox87">
+            <Top>6.2cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>71</ZIndex>
+            <Left>16cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox88">
+            <Top>6.2cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>70</ZIndex>
+            <Left>17.9cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Rectangle Name="rectangle3">
+            <Left>14.8cm</Left>
+            <ZIndex>69</ZIndex>
+            <Top>3.8cm</Top>
+            <Width>4.50317cm</Width>
+            <Style>
+              <BackgroundColor>LightGrey</BackgroundColor>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <Height>4.1cm</Height>
+          </Rectangle>
+          <Image Name="image8">
+            <Sizing>FitProportional</Sizing>
+            <Width>4.5cm</Width>
+            <MIMEType>image/png</MIMEType>
+            <Source>Embedded</Source>
+            <Style />
+            <ZIndex>68</ZIndex>
+            <Left>14.8cm</Left>
+            <Height>0.7cm</Height>
+            <Value>logo_metser2</Value>
+          </Image>
+          <Textbox Name="textbox90">
+            <Top>0.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>67</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.8cm</Left>
+            <Height>1.1cm</Height>
+            <Value>Páguese en: PagoFacil, RapiPago, Cobro Express, Banco Córdoba y pagos electrónicos</Value>
+          </Textbox>
+          <Textbox Name="textbox7">
+            <Top>10.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>66</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8cm</Left>
+            <Value>El atraso en el pago de una cuota por mas de sesenta días o dos cuotas consecutivas facultará a la empresa a rescindir el contrato con este pasajero sin previo aviso y sin necesidad de interpelación judicial o extrajudicial previa. El pasajero tendrá derecho al reintegro del importe abonado previa deducción de los gastos de cancelación o reincorporación a la tarifa vigente en ese momento.-</Value>
+          </Textbox>
+          <Textbox Name="textbox8">
+            <Top>9.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>65</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8cm</Left>
+            <Height>1cm</Height>
+            <Value>Los precios y las formas de pago establecidas en el contrato, regirán para todos los pasajeros que se hayan incorporado por medio de la solicitud de adhesión al momento de la firma del mismo y en los plazos establecidos. Las incorporaciones al grupo se que se efectúen con posterioridad a dicho plazo, quedarán sujetas a la disponibilidad de lugar, rigiendo en este caso la tarifa y formas de pago vigentes a la fecha de reaceptación.</Value>
+          </Textbox>
+          <Textbox Name="textbox9">
+            <Top>8cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <Color>White</Color>
+              <BackgroundColor>DimGray</BackgroundColor>
+              <FontSize>4pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingTop>1pt</PaddingTop>
+            </Style>
+            <ZIndex>64</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.25cm</Height>
+            <Value>SR. CAJERO: PORFAVOR, MARQUE EL MONTO COBRADO</Value>
+          </Textbox>
+          <Textbox Name="textbox12">
+            <Top>7.4cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>63</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>3º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox13">
+            <Top>6.775cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>62</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>2º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox15">
+            <Top>6.2cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>61</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>1º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox16">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>60</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>11.3cm</Left>
+            <Height>0.2cm</Height>
+            <Value>D.N.I</Value>
+          </Textbox>
+          <Textbox Name="textbox17">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>59</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.2cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Código</Value>
+          </Textbox>
+          <Textbox Name="textbox18">
+            <Top>4cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>58</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.2cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Apellido y Nombre</Value>
+          </Textbox>
+          <Textbox Name="textbox19">
+            <Top>9.2cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>57</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8cm</Left>
+            <Height>0.35cm</Height>
+            <Value>LA ENTIDAD ACTÙA SOLAMENTE COMO AGENTE DE COBRANZA, NO ASUMIENDO NINGUNA OTRA RESPONSABILIDAD.</Value>
+          </Textbox>
+          <Textbox Name="textbox55">
+            <Top>8.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>56</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8cm</Left>
+            <Height>0.5cm</Height>
+            <Value>ESTE RECIBO SERÁ VÁLIDO CON LA FIRMA Y SELLO DEL CAJERO. EL PAGO DE ESTA CUOTA NO SIGNIFICA EL RECONOCIMIENTO DEL PAGO DE CUOTAS ANTERIORES.</Value>
+          </Textbox>
+          <Textbox Name="textbox56">
+            <Top>3.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>55</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CONSUMIDOR FINAL / CLIENTE</Value>
+          </Textbox>
+          <Textbox Name="textbox57">
+            <Top>2.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>54</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>DOCUMENTO NO VALIDO COMO FACTURA</Value>
+          </Textbox>
+          <Textbox Name="textbox58">
+            <Top>2.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>53</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>E.V.yT. LEG. 13015 / DISP. EST. 272</Value>
+          </Textbox>
+          <Textbox Name="textbox59">
+            <Top>2.5cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>52</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CUIT: 20-23611733-3</Value>
+          </Textbox>
+          <Textbox Name="textbox60">
+            <Top>2.3cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>51</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>3515502773/781/711/690  -  metsertravel@gmail.com</Value>
+          </Textbox>
+          <Textbox Name="textbox61">
+            <Top>2.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>50</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Vélez Sarsfield 318 - Provincia de Córdoba</Value>
+          </Textbox>
+          <Textbox Name="textbox62">
+            <Top>1.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>49</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>0.2cm</Height>
+            <Value>METSER TRAVEL de Claudio Tarquino</Value>
+          </Textbox>
+          <Textbox Name="textbox63">
+            <Top>7.4cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>48</ZIndex>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox64">
+            <Top>6.8cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>47</ZIndex>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox65">
+            <Top>4.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>46</ZIndex>
+            <Left>11.3cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox66">
+            <Top>7.4cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>45</ZIndex>
+            <Left>11.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox67">
+            <Top>6.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>44</ZIndex>
+            <Left>11.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox68">
+            <Top>4.20582cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>43</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox69">
+            <Top>4.8cm</Top>
+            <Width>3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>42</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox70">
+            <Top>5.5cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>41</ZIndex>
+            <Left>8.2cm</Left>
+            <Height>0.4cm</Height>
+            <Value>="Cuota Nº: " &amp; Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox71">
+            <Top>6.2cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>40</ZIndex>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox72">
+            <Top>6.2cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>39</ZIndex>
+            <Left>11.2cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Rectangle Name="rectangle2">
+            <Left>8.1cm</Left>
+            <ZIndex>38</ZIndex>
+            <Top>3.8cm</Top>
+            <Width>4.50317cm</Width>
+            <Style>
+              <BackgroundColor>LightGrey</BackgroundColor>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <Height>4.1cm</Height>
+          </Rectangle>
+          <Image Name="image6">
+            <Sizing>FitProportional</Sizing>
+            <Width>4.5cm</Width>
+            <MIMEType>image/png</MIMEType>
+            <Source>Embedded</Source>
+            <Style />
+            <ZIndex>37</ZIndex>
+            <Left>8.1cm</Left>
+            <Height>0.7cm</Height>
+            <Value>logo_metser2</Value>
+          </Image>
+          <Image Name="image3">
+            <Sizing>FitProportional</Sizing>
+            <Width>4.5cm</Width>
+            <MIMEType>image/png</MIMEType>
+            <Source>Embedded</Source>
+            <Style />
+            <ZIndex>36</ZIndex>
+            <Left>1.4cm</Left>
+            <Height>0.7cm</Height>
+            <Value>logo_metser2</Value>
+          </Image>
+          <Textbox Name="textbox54">
+            <Top>10.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>35</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.3cm</Left>
+            <Value>El atraso en el pago de una cuota por mas de sesenta días o dos cuotas consecutivas facultará a la empresa a rescindir el contrato con este pasajero sin previo aviso y sin necesidad de interpelación judicial o extrajudicial previa. El pasajero tendrá derecho al reintegro del importe abonado previa deducción de los gastos de cancelación o reincorporación a la tarifa vigente en ese momento.-</Value>
+          </Textbox>
+          <Textbox Name="textbox53">
+            <Top>9.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>34</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.3cm</Left>
+            <Height>1cm</Height>
+            <Value>Los precios y las formas de pago establecidas en el contrato, regirán para todos los pasajeros que se hayan incorporado por medio de la solicitud de adhesión al momento de la firma del mismo y en los plazos establecidos. Las incorporaciones al grupo se que se efectúen con posterioridad a dicho plazo, quedarán sujetas a la disponibilidad de lugar, rigiendo en este caso la tarifa y formas de pago vigentes a la fecha de reaceptación.</Value>
+          </Textbox>
+          <Textbox Name="textbox52">
+            <Top>8cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <Color>White</Color>
+              <BackgroundColor>DimGray</BackgroundColor>
+              <FontSize>4pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingTop>1pt</PaddingTop>
+            </Style>
+            <ZIndex>33</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.25cm</Height>
+            <Value>SR. CAJERO: PORFAVOR, MARQUE EL MONTO COBRADO</Value>
+          </Textbox>
+          <Textbox Name="textbox51">
+            <Top>7.4cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>32</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>3º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox50">
+            <Top>6.775cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>31</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>2º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox49">
+            <Top>6.2cm</Top>
+            <Width>1.1cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>30</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>1º Venc.</Value>
+          </Textbox>
+          <Textbox Name="textbox48">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>29</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>4.6cm</Left>
+            <Height>0.2cm</Height>
+            <Value>D.N.I</Value>
+          </Textbox>
+          <Textbox Name="textbox47">
+            <Top>4.6cm</Top>
+            <Width>0.7cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>28</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.5cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Código</Value>
+          </Textbox>
+          <Textbox Name="textbox46">
+            <Top>4cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>27</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.5cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Apellido y Nombre</Value>
+          </Textbox>
+          <Textbox Name="textbox45">
+            <Top>9.2cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>26</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.3cm</Left>
+            <Height>0.35cm</Height>
+            <Value>LA ENTIDAD ACTÙA SOLAMENTE COMO AGENTE DE COBRANZA, NO ASUMIENDO NINGUNA OTRA RESPONSABILIDAD.</Value>
+          </Textbox>
+          <Textbox Name="textbox44">
+            <Top>8.7cm</Top>
+            <Width>4.7cm</Width>
+            <Style>
+              <FontSize>4pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>25</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.3cm</Left>
+            <Height>0.5cm</Height>
+            <Value>ESTE RECIBO SERÁ VÁLIDO CON LA FIRMA Y SELLO DEL CAJERO. EL PAGO DE ESTA CUOTA NO SIGNIFICA EL RECONOCIMIENTO DEL PAGO DE CUOTAS ANTERIORES.</Value>
+          </Textbox>
+          <Textbox Name="textbox43">
+            <Top>3.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>24</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CONSUMIDOR FINAL / CLIENTE</Value>
+          </Textbox>
+          <Textbox Name="textbox39">
+            <Top>2.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>23</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>DOCUMENTO NO VALIDO COMO FACTURA</Value>
+          </Textbox>
+          <Textbox Name="textbox41">
+            <Top>2.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>22</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>E.V.yT. LEG. 13015 / DISP. EST. 272</Value>
+          </Textbox>
+          <Textbox Name="textbox40">
+            <Top>2.5cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>21</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>CUIT: 20-23611733-3</Value>
+          </Textbox>
+          <Textbox Name="textbox37">
+            <Top>2.3cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>20</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>3515502773/781/711/690  -  metsertravel@gmail.com</Value>
+          </Textbox>
+          <Textbox Name="textbox36">
+            <Top>2.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+            </Style>
+            <ZIndex>19</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>Vélez Sarsfield 318 - Provincia de Córdoba</Value>
+          </Textbox>
+          <Textbox Name="textbox35">
+            <rd:DefaultName>textbox35</rd:DefaultName>
+            <Top>1.9cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>4.5pt</FontSize>
+              <FontWeight>700</FontWeight>
+            </Style>
+            <ZIndex>18</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>0.2cm</Height>
+            <Value>METSER TRAVEL de Claudio Tarquino</Value>
+          </Textbox>
+          <Textbox Name="textbox20">
+            <Top>0.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>17</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>8.1cm</Left>
+            <Height>1.1cm</Height>
+            <Value>Páguese en: PagoFacil, RapiPago, Cobro Express, Banco Córdoba y pagos electrónicos</Value>
+          </Textbox>
+          <Textbox Name="textbox4">
+            <Top>7.4cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>16</ZIndex>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox1">
+            <Top>6.8cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>15</ZIndex>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox42">
+            <Top>4.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>14</ZIndex>
+            <Left>4.6cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_DNI.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox6">
+            <Top>7.4cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>13</ZIndex>
+            <Left>4.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE3.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox5">
+            <Top>6.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>12</ZIndex>
+            <Left>4.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE2.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox10">
+            <Top>4.20582cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>6pt</FontSize>
+            </Style>
+            <ZIndex>11</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.29418cm</Height>
+            <Value>=Fields!ALU_NOMBRE.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox2">
+            <Top>4.8cm</Top>
+            <Width>3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <TextAlign>Left</TextAlign>
+            </Style>
+            <ZIndex>10</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.4cm</Height>
+            <Value>=Fields!ALU_CODIGO.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox11">
+            <Top>5.5cm</Top>
+            <Width>4.3cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Right</TextAlign>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>9</ZIndex>
+            <Left>1.5cm</Left>
+            <Height>0.4cm</Height>
+            <Value>="Cuota Nº: " &amp; Fields!CUO_NUMERO.Value &amp; " de " &amp; Fields!ALU_CUOTAS.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox24">
+            <Top>6.2cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>dd/MM/yyyy</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>8</ZIndex>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_VENCIMIENTO1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox23">
+            <Top>6.2cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <Format>#,##0.00</Format>
+              <TextAlign>Right</TextAlign>
+            </Style>
+            <ZIndex>7</ZIndex>
+            <Left>4.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=Fields!CUO_IMPORTE1.Value</Value>
+          </Textbox>
+          <Textbox Name="textbox38">
+            <Top>0.7cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <FontSize>7pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>6</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>1.4cm</Left>
+            <Height>1.1cm</Height>
+            <Value>Páguese en: PagoFacil, RapiPago, Cobro Express, Banco Córdoba y pagos electrónicos</Value>
+          </Textbox>
+          <Rectangle Name="rectangle1">
+            <Left>1.4cm</Left>
+            <ZIndex>5</ZIndex>
+            <Top>3.8cm</Top>
+            <Width>4.50317cm</Width>
+            <Style>
+              <BackgroundColor>LightGrey</BackgroundColor>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <Height>4.1cm</Height>
+          </Rectangle>
+          <Image Name="image4">
+            <Sizing>Fit</Sizing>
+            <Top>0.7cm</Top>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>4</ZIndex>
+            <Height>7.8cm</Height>
+            <Value>=Fields!CUO_BARRA_IMAGEN_BANCO.Value</Value>
+          </Image>
+          <Image Name="image7">
+            <Sizing>FitProportional</Sizing>
+            <Top>0.7cm</Top>
+            <Width>0.7cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>3</ZIndex>
+            <Left>14.1cm</Left>
+            <Height>7.8cm</Height>
+            <Value>=Fields!CUO_BARRA_TEXTO_BANCO.Value</Value>
+          </Image>
+          <Image Name="image1">
+            <Sizing>FitProportional</Sizing>
+            <Top>0.7cm</Top>
+            <Width>0.7cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>2</ZIndex>
+            <Left>7.4cm</Left>
+            <Height>7.8cm</Height>
+            <Value>=Fields!CUO_BARRA_TEXTO_BANCO.Value</Value>
+          </Image>
+          <Image Name="image2">
+            <Sizing>Fit</Sizing>
+            <Top>0.7cm</Top>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <ZIndex>1</ZIndex>
+            <Left>6.20212cm</Left>
+            <Height>7.8cm</Height>
+            <Value>=Fields!CUO_BARRA_IMAGEN_BANCO.Value</Value>
+          </Image>
+          <Image Name="image5">
+            <Sizing>Fit</Sizing>
+            <Top>0.7cm</Top>
+            <Width>1.4cm</Width>
+            <MIMEType>image/bmp</MIMEType>
+            <Source>Database</Source>
+            <Style />
+            <Left>12.90212cm</Left>
+            <Height>7.8cm</Height>
+            <Value>=Fields!CUO_BARRA_IMAGEN_BANCO.Value</Value>
+          </Image>
+        </ReportItems>
+        <Style>
+          <BackgroundImage>
+            <MIMEType>image/png</MIMEType>
+            <Source>External</Source>
+            <Value>emprender_margen1</Value>
+          </BackgroundImage>
+        </Style>
+        <Height>11.7cm</Height>
+      </List>
+    </ReportItems>
+    <Height>13.7cm</Height>
+    <Style>
+      <BackgroundImage>
+        <MIMEType>image/png</MIMEType>
+        <Source>External</Source>
+        <Value>emprender_margen1</Value>
+      </BackgroundImage>
+    </Style>
+  </Body>
+  <TopMargin>1cm</TopMargin>
+  <PageHeight>29.7cm</PageHeight>
+</Report>

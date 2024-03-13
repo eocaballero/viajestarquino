@@ -52,6 +52,11 @@ Public Class frmCUOTASGenerarDetalle
         drDATO("CUO_CANTIDAD") = Me.txtCUO_CANTIDAD.A_Valor(DBNull.Value)
         drDATO("CUO_DESDE") = Me.txtCUO_DESDE.A_Valor(DBNull.Value)
 
+        drDATO("CUO_ESCALONADAS") = IIf(Me.chkEscalonadas.Checked, "S", "N")
+        drDATO("CUO_AJUSTE") = Me.txtAjuste.A_Valor(0)
+        drDATO("CUO_TOTALPLAN") = Me.txtTotal.A_Valor(0)
+
+
         Me.DialogResult = Windows.Forms.DialogResult.OK
 
     End Sub
@@ -229,6 +234,85 @@ Public Class frmCUOTASGenerarDetalle
         Me.txtCUO_IMPORTE.ReadOnly = Not rbCuota.Checked
         Me.txtSaldo.ReadOnly = Not rbSaldo.Checked
 
+    End Sub
+
+
+    Private sAjuste = ""
+
+    
+    Private Sub txtAjuste_A_ValorCambiado(ByVal sender As ABMControles.TextBoxBase, ByVal pValorAnterior As String, ByVal pValorNuevo As String) Handles txtAjuste.A_ValorCambiado
+        If sAjuste = "" Then
+            sAjuste = "Ajuste"
+            'cambio los valores del otro campo
+            txtTotal.A_Valor = txtCUO_TOTAL.A_Valor + txtCUO_TOTAL.A_Valor * txtAjuste.A_Valor(0) * (txtCUO_CANTIDAD.A_Valor(0) - 1) / 100
+            CalcularCuotas2()
+        End If
+        sAjuste = ""
+    End Sub
+
+    Private Sub txtTotal_A_ValorCambiado(ByVal sender As ABMControles.TextBoxBase, ByVal pValorAnterior As String, ByVal pValorNuevo As String) Handles txtTotal.A_ValorCambiado
+        If sAjuste = "" Then
+            sAjuste = "Total"
+            'cambio los valores del otro campo
+            txtAjuste.A_Valor = (txtTotal.A_Valor - txtCUO_TOTAL.A_Valor) * 100 / (txtCUO_TOTAL.A_Valor * (txtCUO_CANTIDAD.A_Valor(0) - 1))
+            CalcularCuotas2()
+        End If
+        sAjuste = ""
+    End Sub
+
+
+    Private Sub CalcularCuotas2()
+
+        Try
+
+            Dim nCuotaInicial As Double = txtCUO_IMPORTE.A_Valor(0)
+            Dim nInteresTotal As Double = txtTotal.A_Valor(0) - txtCUO_TOTAL.A_Valor(0)
+            Dim nCuota As Integer = txtCUO_CANTIDAD.A_Valor(0)
+
+
+
+            Dim dtRet As New DataTable
+            dtRet.Columns.Add("CUOTA", GetType(Integer))
+            dtRet.Columns.Add("VENCIMIENTO", GetType(Date))
+            dtRet.Columns.Add("IMPORTE", GetType(Double))
+
+
+            Dim nPartes As Integer = 0
+            While nCuota >= 1
+
+                nPartes += nCuota - 1
+                nCuota -= 1
+
+            End While
+
+
+            For i = 1 To txtCUO_CANTIDAD.A_Valor(0)
+
+                If chkEscalonadas.Checked Then
+                    dtRet.LoadDataRow(New Object() {i, CDate(Date.Now).AddMonths(i - 1), nCuotaInicial + (nInteresTotal / nPartes) * (i - 1)}, True)
+                Else
+                    dtRet.LoadDataRow(New Object() {i, CDate(Date.Now).AddMonths(i - 1), nCuotaInicial + (nInteresTotal / txtCUO_CANTIDAD.A_Valor(0))}, True)
+                End If
+
+
+            Next
+
+
+
+            dgDatos.AutoGenerateColumns = False
+            dgDatos.DataSource = New DataView(dtRet, "", "CUOTA", DataViewRowState.CurrentRows)
+
+        Catch ex As Exception
+            dgDatos.AutoGenerateColumns = False
+            dgDatos.DataSource = Nothing
+
+        End Try
+        
+
+    End Sub
+
+    Private Sub chkEscalonadas_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles chkEscalonadas.CheckedChanged
+        CalcularCuotas2()
     End Sub
 
 End Class

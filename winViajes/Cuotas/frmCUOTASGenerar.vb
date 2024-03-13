@@ -46,6 +46,10 @@ Public Class frmCUOTASGenerar
         dtAux.Columns.Add("CUO_VENC2", GetType(Long))
         dtAux.Columns.Add("CUO_VENC3", GetType(Long))
 
+        dtAux.Columns.Add("CUO_ESCALONADAS", GetType(String))
+        dtAux.Columns.Add("CUO_AJUSTE", GetType(Double))
+        dtAux.Columns.Add("CUO_TOTALPLAN", GetType(Double))
+
         Return dtAux
 
     End Function

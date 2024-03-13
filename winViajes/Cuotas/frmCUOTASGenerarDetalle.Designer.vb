@@ -19,12 +19,21 @@ Partial Class frmCUOTASGenerarDetalle
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Me.Panel1 = New System.Windows.Forms.Panel
         Me.cmdAceptar = New System.Windows.Forms.Button
         Me.cmdCancelar = New System.Windows.Forms.Button
         Me.Panel2 = New System.Windows.Forms.Panel
         Me.TabControl1 = New System.Windows.Forms.TabControl
         Me.V = New System.Windows.Forms.TabPage
+        Me.dgDatos = New System.Windows.Forms.DataGridView
+        Me.chkEscalonadas = New System.Windows.Forms.CheckBox
+        Me.Label3 = New System.Windows.Forms.Label
+        Me.txtTotal = New ABMControles.TextBoxDouble
+        Me.Label4 = New System.Windows.Forms.Label
+        Me.txtAjuste = New ABMControles.TextBoxDouble
+        Me.rbSaldo = New System.Windows.Forms.RadioButton
         Me.Label1 = New System.Windows.Forms.Label
         Me.txtSaldo = New ABMControles.TextBoxDouble
         Me.rbCuota = New System.Windows.Forms.RadioButton
@@ -49,11 +58,13 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Label5 = New System.Windows.Forms.Label
         Me.txtCUO_IMPORTE = New ABMControles.TextBoxDouble
         Me.Label12 = New System.Windows.Forms.Label
-        Me.rbSaldo = New System.Windows.Forms.RadioButton
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCUO_SALDO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.TabControl1.SuspendLayout()
         Me.V.SuspendLayout()
+        CType(Me.dgDatos, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -61,7 +72,7 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Panel1.Controls.Add(Me.cmdAceptar)
         Me.Panel1.Controls.Add(Me.cmdCancelar)
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.Panel1.Location = New System.Drawing.Point(0, 258)
+        Me.Panel1.Location = New System.Drawing.Point(0, 605)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(501, 46)
         Me.Panel1.TabIndex = 0
@@ -96,7 +107,7 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(501, 258)
+        Me.Panel2.Size = New System.Drawing.Size(501, 605)
         Me.Panel2.TabIndex = 0
         '
         'TabControl1
@@ -106,11 +117,17 @@ Partial Class frmCUOTASGenerarDetalle
         Me.TabControl1.Location = New System.Drawing.Point(0, 0)
         Me.TabControl1.Name = "TabControl1"
         Me.TabControl1.SelectedIndex = 0
-        Me.TabControl1.Size = New System.Drawing.Size(501, 258)
+        Me.TabControl1.Size = New System.Drawing.Size(501, 605)
         Me.TabControl1.TabIndex = 0
         '
         'V
         '
+        Me.V.Controls.Add(Me.dgDatos)
+        Me.V.Controls.Add(Me.chkEscalonadas)
+        Me.V.Controls.Add(Me.Label3)
+        Me.V.Controls.Add(Me.txtTotal)
+        Me.V.Controls.Add(Me.Label4)
+        Me.V.Controls.Add(Me.txtAjuste)
         Me.V.Controls.Add(Me.rbSaldo)
         Me.V.Controls.Add(Me.Label1)
         Me.V.Controls.Add(Me.txtSaldo)
@@ -139,10 +156,111 @@ Partial Class frmCUOTASGenerarDetalle
         Me.V.Location = New System.Drawing.Point(4, 24)
         Me.V.Name = "V"
         Me.V.Padding = New System.Windows.Forms.Padding(3, 14, 3, 3)
-        Me.V.Size = New System.Drawing.Size(493, 230)
+        Me.V.Size = New System.Drawing.Size(493, 577)
         Me.V.TabIndex = 0
         Me.V.Text = "Cuotas a Generar"
         Me.V.UseVisualStyleBackColor = True
+        '
+        'dgDatos
+        '
+        Me.dgDatos.AllowUserToAddRows = False
+        Me.dgDatos.AllowUserToDeleteRows = False
+        Me.dgDatos.AllowUserToResizeRows = False
+        Me.dgDatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgDatos.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column5, Me.cCUO_SALDO})
+        Me.dgDatos.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.dgDatos.Location = New System.Drawing.Point(285, 300)
+        Me.dgDatos.Margin = New System.Windows.Forms.Padding(0)
+        Me.dgDatos.Name = "dgDatos"
+        Me.dgDatos.ReadOnly = True
+        Me.dgDatos.RowHeadersVisible = False
+        Me.dgDatos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgDatos.Size = New System.Drawing.Size(200, 260)
+        Me.dgDatos.TabIndex = 165
+        '
+        'chkEscalonadas
+        '
+        Me.chkEscalonadas.AutoSize = True
+        Me.chkEscalonadas.Location = New System.Drawing.Point(107, 265)
+        Me.chkEscalonadas.Name = "chkEscalonadas"
+        Me.chkEscalonadas.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.chkEscalonadas.Size = New System.Drawing.Size(168, 19)
+        Me.chkEscalonadas.TabIndex = 164
+        Me.chkEscalonadas.Text = "Generar cuotas escalonadas"
+        Me.chkEscalonadas.UseVisualStyleBackColor = True
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Location = New System.Drawing.Point(372, 245)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(116, 15)
+        Me.Label3.TabIndex = 163
+        Me.Label3.Text = "Importe total del plan"
+        '
+        'txtTotal
+        '
+        Me.txtTotal.A_AutoCompleteTextos = Nothing
+        Me.txtTotal.A_AutoCompleteValores = Nothing
+        Me.txtTotal.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtTotal.A_CambiarColor = True
+        Me.txtTotal.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
+        Me.txtTotal.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
+        Me.txtTotal.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
+        Me.txtTotal.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
+        Me.txtTotal.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
+        Me.txtTotal.A_Formato = "#,##0.00"
+        Me.txtTotal.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtTotal.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtTotal.ForeColor = System.Drawing.Color.Black
+        Me.txtTotal.Location = New System.Drawing.Point(375, 263)
+        Me.txtTotal.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
+        Me.txtTotal.MaxLength = 8
+        Me.txtTotal.Name = "txtTotal"
+        Me.txtTotal.Size = New System.Drawing.Size(110, 23)
+        Me.txtTotal.TabIndex = 162
+        Me.txtTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.Location = New System.Drawing.Point(282, 245)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(83, 15)
+        Me.Label4.TabIndex = 161
+        Me.Label4.Text = "Ajuste mensual"
+        '
+        'txtAjuste
+        '
+        Me.txtAjuste.A_AutoCompleteTextos = Nothing
+        Me.txtAjuste.A_AutoCompleteValores = Nothing
+        Me.txtAjuste.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtAjuste.A_CambiarColor = True
+        Me.txtAjuste.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
+        Me.txtAjuste.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
+        Me.txtAjuste.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
+        Me.txtAjuste.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
+        Me.txtAjuste.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
+        Me.txtAjuste.A_Formato = "#,##0.00"
+        Me.txtAjuste.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtAjuste.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtAjuste.ForeColor = System.Drawing.Color.Black
+        Me.txtAjuste.Location = New System.Drawing.Point(285, 263)
+        Me.txtAjuste.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
+        Me.txtAjuste.MaxLength = 8
+        Me.txtAjuste.Name = "txtAjuste"
+        Me.txtAjuste.Size = New System.Drawing.Size(75, 23)
+        Me.txtAjuste.TabIndex = 160
+        Me.txtAjuste.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'rbSaldo
+        '
+        Me.rbSaldo.AutoSize = True
+        Me.rbSaldo.Location = New System.Drawing.Point(382, 37)
+        Me.rbSaldo.Name = "rbSaldo"
+        Me.rbSaldo.Size = New System.Drawing.Size(14, 13)
+        Me.rbSaldo.TabIndex = 159
+        Me.rbSaldo.UseVisualStyleBackColor = True
         '
         'Label1
         '
@@ -155,7 +273,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtSaldo
         '
+        Me.txtSaldo.A_AutoCompleteTextos = Nothing
+        Me.txtSaldo.A_AutoCompleteValores = Nothing
         Me.txtSaldo.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtSaldo.A_CambiarColor = True
         Me.txtSaldo.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtSaldo.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtSaldo.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -196,7 +317,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_VENC3
         '
+        Me.txtCUO_VENC3.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_VENC3.A_AutoCompleteValores = Nothing
         Me.txtCUO_VENC3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_VENC3.A_CambiarColor = True
         Me.txtCUO_VENC3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_VENC3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_VENC3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -217,7 +341,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_VENC2
         '
+        Me.txtCUO_VENC2.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_VENC2.A_AutoCompleteValores = Nothing
         Me.txtCUO_VENC2.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_VENC2.A_CambiarColor = True
         Me.txtCUO_VENC2.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_VENC2.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_VENC2.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -238,7 +365,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_VENC1
         '
+        Me.txtCUO_VENC1.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_VENC1.A_AutoCompleteValores = Nothing
         Me.txtCUO_VENC1.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_VENC1.A_CambiarColor = True
         Me.txtCUO_VENC1.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_VENC1.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_VENC1.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -277,7 +407,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_IMPORTE3
         '
+        Me.txtCUO_IMPORTE3.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE3.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE3.A_CambiarColor = True
         Me.txtCUO_IMPORTE3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -315,7 +448,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_IMPORTE2
         '
+        Me.txtCUO_IMPORTE2.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE2.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE2.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE2.A_CambiarColor = True
         Me.txtCUO_IMPORTE2.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE2.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE2.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -353,7 +489,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_IMPORTE1
         '
+        Me.txtCUO_IMPORTE1.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE1.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE1.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE1.A_CambiarColor = True
         Me.txtCUO_IMPORTE1.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE1.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE1.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -383,7 +522,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_DESDE
         '
+        Me.txtCUO_DESDE.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_DESDE.A_AutoCompleteValores = Nothing
         Me.txtCUO_DESDE.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_DESDE.A_CambiarColor = True
         Me.txtCUO_DESDE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_DESDE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_DESDE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -411,7 +553,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_TOTAL
         '
+        Me.txtCUO_TOTAL.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_TOTAL.A_AutoCompleteValores = Nothing
         Me.txtCUO_TOTAL.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_TOTAL.A_CambiarColor = True
         Me.txtCUO_TOTAL.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_TOTAL.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_TOTAL.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -431,7 +576,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_CANTIDAD
         '
+        Me.txtCUO_CANTIDAD.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_CANTIDAD.A_AutoCompleteValores = Nothing
         Me.txtCUO_CANTIDAD.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_CANTIDAD.A_CambiarColor = True
         Me.txtCUO_CANTIDAD.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_CANTIDAD.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_CANTIDAD.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -460,7 +608,10 @@ Partial Class frmCUOTASGenerarDetalle
         '
         'txtCUO_IMPORTE
         '
+        Me.txtCUO_IMPORTE.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE.A_CambiarColor = True
         Me.txtCUO_IMPORTE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -488,20 +639,33 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Label12.TabIndex = 145
         Me.Label12.Text = "Cuotas"
         '
-        'rbSaldo
+        'Column5
         '
-        Me.rbSaldo.AutoSize = True
-        Me.rbSaldo.Location = New System.Drawing.Point(382, 37)
-        Me.rbSaldo.Name = "rbSaldo"
-        Me.rbSaldo.Size = New System.Drawing.Size(14, 13)
-        Me.rbSaldo.TabIndex = 159
-        Me.rbSaldo.UseVisualStyleBackColor = True
+        Me.Column5.DataPropertyName = "CUOTA"
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle1.Format = "N0"
+        DataGridViewCellStyle1.NullValue = "- - -"
+        Me.Column5.DefaultCellStyle = DataGridViewCellStyle1
+        Me.Column5.HeaderText = "CUOTA"
+        Me.Column5.Name = "Column5"
+        Me.Column5.ReadOnly = True
+        Me.Column5.Width = 75
+        '
+        'cCUO_SALDO
+        '
+        Me.cCUO_SALDO.DataPropertyName = "IMPORTE"
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle2.Format = "N2"
+        Me.cCUO_SALDO.DefaultCellStyle = DataGridViewCellStyle2
+        Me.cCUO_SALDO.HeaderText = "IMPORTE"
+        Me.cCUO_SALDO.Name = "cCUO_SALDO"
+        Me.cCUO_SALDO.ReadOnly = True
         '
         'frmCUOTASGenerarDetalle
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(501, 304)
+        Me.ClientSize = New System.Drawing.Size(501, 651)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Comic Sans MS", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -517,6 +681,7 @@ Partial Class frmCUOTASGenerarDetalle
         Me.TabControl1.ResumeLayout(False)
         Me.V.ResumeLayout(False)
         Me.V.PerformLayout()
+        CType(Me.dgDatos, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -551,4 +716,12 @@ Partial Class frmCUOTASGenerarDetalle
     Friend WithEvents rbCuota As System.Windows.Forms.RadioButton
     Friend WithEvents rbTotal As System.Windows.Forms.RadioButton
     Friend WithEvents rbSaldo As System.Windows.Forms.RadioButton
+    Friend WithEvents chkEscalonadas As System.Windows.Forms.CheckBox
+    Friend WithEvents Label3 As System.Windows.Forms.Label
+    Friend WithEvents txtTotal As ABMControles.TextBoxDouble
+    Friend WithEvents Label4 As System.Windows.Forms.Label
+    Friend WithEvents txtAjuste As ABMControles.TextBoxDouble
+    Friend WithEvents dgDatos As System.Windows.Forms.DataGridView
+    Friend WithEvents Column5 As System.Windows.Forms.DataGridViewTextBoxColumn
+    Friend WithEvents cCUO_SALDO As System.Windows.Forms.DataGridViewTextBoxColumn
 End Class

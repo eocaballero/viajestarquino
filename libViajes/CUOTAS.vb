@@ -255,9 +255,22 @@ Public Class CUOTAS
             Dim drCUO As DataRow
             For Each drCUO In pCUOTAS.Rows
 
-
                 dMes = CDate(drCUO("CUO_DESDE"))
                 dMes = dMes.AddDays(1 - dMes.Day)
+
+                Dim nCuotaInicial As Double = drCUO("CUO_IMPORTE1")
+                Dim nInteresTotal As Double = drCUO("CUO_TOTALPLAN") - drCUO("CUO_TOTAL")
+                Dim nCuota As Integer = drCUO("CUO_CANTIDAD")
+
+
+                Dim nPartes As Integer = 0
+                While nCuota >= 1
+
+                    nPartes += nCuota - 1
+                    nCuota -= 1
+
+                End While
+
 
                 For nMes = 1 To drCUO("CUO_CANTIDAD")
 
@@ -268,10 +281,17 @@ Public Class CUOTAS
                     drAux("CUO_VENCIMIENTO1") = dMes.AddDays(drCUO("CUO_VENC1") - 1)
                     drAux("CUO_VENCIMIENTO2") = dMes.AddDays(drCUO("CUO_VENC2") - 1)
                     drAux("CUO_VENCIMIENTO3") = dMes.AddDays(drCUO("CUO_VENC3") - 1)
-                    drAux("CUO_IMPORTE1") = drCUO("CUO_IMPORTE1")
-                    drAux("CUO_IMPORTE2") = drCUO("CUO_IMPORTE2")
-                    drAux("CUO_IMPORTE3") = drCUO("CUO_IMPORTE3")
                     drAux("CUO_COBRO_ESTADO") = "PENDIENTE"
+
+                    If drCUO("CUO_ESCALONADAS") = "S" Then
+                        drAux("CUO_IMPORTE1") = nCuotaInicial + (nInteresTotal / nPartes) * (nMes - 1)                        
+                    Else
+                        drAux("CUO_IMPORTE1") = nCuotaInicial + (nInteresTotal / drCUO("CUO_CANTIDAD"))
+                    End If
+
+                    drAux("CUO_IMPORTE2") = drAux("CUO_IMPORTE1") * drCUO("CUO_IMPORTE2") / drCUO("CUO_IMPORTE1")
+                    drAux("CUO_IMPORTE3") = drAux("CUO_IMPORTE1") * drCUO("CUO_IMPORTE3") / drCUO("CUO_IMPORTE1")
+
                     oCUO.abmINSERT(drAux)
                     dMes = dMes.AddMonths(1)
 
@@ -284,6 +304,9 @@ Public Class CUOTAS
             oPar.Add("pALUMNO", pALUMNO)
             oPar.Add("pSENA", pSENA)
             oDatos.EjecutarConsulta("UPDATE ALUMNOS SET ALU_CUOTAS = ?pCANTIDAD, ALU_IMPORTE = ?pIMPORTE + COALESCE(?pSENA, 0), ALU_SENA = ?pSENA WHERE ALU_ID = ?pALUMNO", oPar)
+
+        Catch ex As Exception
+            Throw ex
 
         Finally
             oDatos.TerminarTransaccion(False, bTra)

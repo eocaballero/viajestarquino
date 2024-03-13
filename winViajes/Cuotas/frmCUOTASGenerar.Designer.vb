@@ -19,8 +19,6 @@ Partial Class frmCUOTASGenerar
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
@@ -31,12 +29,27 @@ Partial Class frmCUOTASGenerar
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle
         Me.Panel1 = New System.Windows.Forms.Panel
         Me.cmdAceptar = New System.Windows.Forms.Button
         Me.cmdCancelar = New System.Windows.Forms.Button
         Me.Panel2 = New System.Windows.Forms.Panel
         Me.TabControl1 = New System.Windows.Forms.TabControl
         Me.pagDatos = New System.Windows.Forms.TabPage
+        Me.grpCuotasFijas = New System.Windows.Forms.GroupBox
+        Me.cmdAgregar = New System.Windows.Forms.Button
+        Me.cmdEliminar = New System.Windows.Forms.Button
+        Me.dgCuotas = New System.Windows.Forms.DataGridView
+        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column11 = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.cboALU_TIPO = New ABMControles.ComboBoxBase
         Me.Label8 = New System.Windows.Forms.Label
         Me.txtCUO_SUMA = New ABMControles.TextBoxDouble
@@ -61,34 +74,22 @@ Partial Class frmCUOTASGenerar
         Me.cALU_NUMERO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.cboCUO_COL_ID = New ABMControles.ComboBoxBase
-        Me.grpCuotasFijas = New System.Windows.Forms.GroupBox
-        Me.cmdAgregar = New System.Windows.Forms.Button
-        Me.cmdEliminar = New System.Windows.Forms.Button
-        Me.dgCuotas = New System.Windows.Forms.DataGridView
-        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column11 = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.grpCuotasFlexibles = New System.Windows.Forms.GroupBox
         Me.Label6 = New System.Windows.Forms.Label
         Me.txtCUO_DESDE = New ABMControles.TextBoxMMYYYY
         Me.txtCUO_CANTIDAD = New ABMControles.TextBoxLong
         Me.Label12 = New System.Windows.Forms.Label
+        Me.TabPage1 = New System.Windows.Forms.TabPage
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.TabControl1.SuspendLayout()
         Me.pagDatos.SuspendLayout()
+        Me.grpCuotasFijas.SuspendLayout()
+        CType(Me.dgCuotas, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpALU.SuspendLayout()
         CType(Me.cmdNinguno, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.cmdTodos, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.dgALU, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.grpCuotasFijas.SuspendLayout()
-        CType(Me.dgCuotas, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpCuotasFlexibles.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -138,6 +139,7 @@ Partial Class frmCUOTASGenerar
         'TabControl1
         '
         Me.TabControl1.Controls.Add(Me.pagDatos)
+        Me.TabControl1.Controls.Add(Me.TabPage1)
         Me.TabControl1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.TabControl1.Location = New System.Drawing.Point(0, 0)
         Me.TabControl1.Name = "TabControl1"
@@ -172,6 +174,174 @@ Partial Class frmCUOTASGenerar
         Me.pagDatos.TabIndex = 0
         Me.pagDatos.Text = "Generar Cuotas"
         Me.pagDatos.UseVisualStyleBackColor = True
+        '
+        'grpCuotasFijas
+        '
+        Me.grpCuotasFijas.Controls.Add(Me.cmdAgregar)
+        Me.grpCuotasFijas.Controls.Add(Me.cmdEliminar)
+        Me.grpCuotasFijas.Controls.Add(Me.dgCuotas)
+        Me.grpCuotasFijas.Location = New System.Drawing.Point(7, 79)
+        Me.grpCuotasFijas.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
+        Me.grpCuotasFijas.Name = "grpCuotasFijas"
+        Me.grpCuotasFijas.Size = New System.Drawing.Size(919, 117)
+        Me.grpCuotasFijas.TabIndex = 135
+        Me.grpCuotasFijas.TabStop = False
+        Me.grpCuotasFijas.Visible = False
+        '
+        'cmdAgregar
+        '
+        Me.cmdAgregar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cmdAgregar.Image = Global.winViajes.My.Resources.Resources.Agregar16_2
+        Me.cmdAgregar.Location = New System.Drawing.Point(883, 13)
+        Me.cmdAgregar.Name = "cmdAgregar"
+        Me.cmdAgregar.Size = New System.Drawing.Size(30, 29)
+        Me.cmdAgregar.TabIndex = 9
+        Me.cmdAgregar.UseVisualStyleBackColor = True
+        '
+        'cmdEliminar
+        '
+        Me.cmdEliminar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cmdEliminar.Image = Global.winViajes.My.Resources.Resources.Eliminar16_2
+        Me.cmdEliminar.Location = New System.Drawing.Point(883, 82)
+        Me.cmdEliminar.Name = "cmdEliminar"
+        Me.cmdEliminar.Size = New System.Drawing.Size(30, 29)
+        Me.cmdEliminar.TabIndex = 8
+        Me.cmdEliminar.UseVisualStyleBackColor = True
+        '
+        'dgCuotas
+        '
+        Me.dgCuotas.AllowUserToAddRows = False
+        Me.dgCuotas.AllowUserToDeleteRows = False
+        Me.dgCuotas.AllowUserToResizeRows = False
+        Me.dgCuotas.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+                    Or System.Windows.Forms.AnchorStyles.Left) _
+                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Comic Sans MS", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgCuotas.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle3
+        Me.dgCuotas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgCuotas.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn4, Me.Column6, Me.Column5, Me.Column4, Me.Column7, Me.Column8, Me.Column9, Me.Column10, Me.Column11})
+        Me.dgCuotas.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter
+        Me.dgCuotas.Location = New System.Drawing.Point(5, 14)
+        Me.dgCuotas.Margin = New System.Windows.Forms.Padding(0)
+        Me.dgCuotas.MultiSelect = False
+        Me.dgCuotas.Name = "dgCuotas"
+        Me.dgCuotas.RowHeadersVisible = False
+        Me.dgCuotas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgCuotas.Size = New System.Drawing.Size(868, 97)
+        Me.dgCuotas.TabIndex = 2
+        '
+        'DataGridViewTextBoxColumn4
+        '
+        Me.DataGridViewTextBoxColumn4.DataPropertyName = "CUO_DESDE"
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle4.Format = "MMM / yyyy"
+        Me.DataGridViewTextBoxColumn4.DefaultCellStyle = DataGridViewCellStyle4
+        Me.DataGridViewTextBoxColumn4.HeaderText = "MES INICIO"
+        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
+        Me.DataGridViewTextBoxColumn4.ReadOnly = True
+        Me.DataGridViewTextBoxColumn4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        '
+        'Column6
+        '
+        Me.Column6.DataPropertyName = "CUO_CANTIDAD"
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle5.Format = "00"
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle5
+        Me.Column6.HeaderText = "CUOTAS"
+        Me.Column6.Name = "Column6"
+        Me.Column6.ReadOnly = True
+        Me.Column6.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column6.Width = 60
+        '
+        'Column5
+        '
+        Me.Column5.DataPropertyName = "CUO_VENC1"
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle6.Format = "00"
+        Me.Column5.DefaultCellStyle = DataGridViewCellStyle6
+        Me.Column5.HeaderText = "1º VEN"
+        Me.Column5.Name = "Column5"
+        Me.Column5.ReadOnly = True
+        Me.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column5.Width = 60
+        '
+        'Column4
+        '
+        Me.Column4.DataPropertyName = "CUO_IMPORTE1"
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle7.Format = "N2"
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle7
+        Me.Column4.HeaderText = "$"
+        Me.Column4.Name = "Column4"
+        Me.Column4.ReadOnly = True
+        Me.Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column4.Width = 50
+        '
+        'Column7
+        '
+        Me.Column7.DataPropertyName = "CUO_VENC2"
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle8.Format = "00"
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle8
+        Me.Column7.HeaderText = "2º VEN"
+        Me.Column7.Name = "Column7"
+        Me.Column7.ReadOnly = True
+        Me.Column7.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column7.Width = 60
+        '
+        'Column8
+        '
+        Me.Column8.DataPropertyName = "CUO_IMPORTE2"
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle9.Format = "N2"
+        Me.Column8.DefaultCellStyle = DataGridViewCellStyle9
+        Me.Column8.HeaderText = "$"
+        Me.Column8.Name = "Column8"
+        Me.Column8.ReadOnly = True
+        Me.Column8.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column8.Width = 50
+        '
+        'Column9
+        '
+        Me.Column9.DataPropertyName = "CUO_VENC3"
+        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle10.Format = "00"
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle10
+        Me.Column9.HeaderText = "3º VEN"
+        Me.Column9.Name = "Column9"
+        Me.Column9.ReadOnly = True
+        Me.Column9.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column9.Width = 60
+        '
+        'Column10
+        '
+        Me.Column10.DataPropertyName = "CUO_IMPORTE3"
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle11.Format = "N2"
+        Me.Column10.DefaultCellStyle = DataGridViewCellStyle11
+        Me.Column10.HeaderText = "$"
+        Me.Column10.Name = "Column10"
+        Me.Column10.ReadOnly = True
+        Me.Column10.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column10.Width = 50
+        '
+        'Column11
+        '
+        Me.Column11.DataPropertyName = "CUO_TOTAL"
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle12.Format = "N2"
+        Me.Column11.DefaultCellStyle = DataGridViewCellStyle12
+        Me.Column11.HeaderText = "TOTAL FINANCIADO"
+        Me.Column11.Name = "Column11"
+        Me.Column11.ReadOnly = True
+        Me.Column11.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column11.Width = 200
         '
         'cboALU_TIPO
         '
@@ -520,174 +690,6 @@ Partial Class frmCUOTASGenerar
         Me.cboCUO_COL_ID.TabIndex = 0
         Me.cboCUO_COL_ID.ValueMember = "COL_ID"
         '
-        'grpCuotasFijas
-        '
-        Me.grpCuotasFijas.Controls.Add(Me.cmdAgregar)
-        Me.grpCuotasFijas.Controls.Add(Me.cmdEliminar)
-        Me.grpCuotasFijas.Controls.Add(Me.dgCuotas)
-        Me.grpCuotasFijas.Location = New System.Drawing.Point(7, 79)
-        Me.grpCuotasFijas.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
-        Me.grpCuotasFijas.Name = "grpCuotasFijas"
-        Me.grpCuotasFijas.Size = New System.Drawing.Size(919, 117)
-        Me.grpCuotasFijas.TabIndex = 135
-        Me.grpCuotasFijas.TabStop = False
-        Me.grpCuotasFijas.Visible = False
-        '
-        'cmdAgregar
-        '
-        Me.cmdAgregar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cmdAgregar.Image = Global.winViajes.My.Resources.Resources.Agregar16_2
-        Me.cmdAgregar.Location = New System.Drawing.Point(883, 13)
-        Me.cmdAgregar.Name = "cmdAgregar"
-        Me.cmdAgregar.Size = New System.Drawing.Size(30, 29)
-        Me.cmdAgregar.TabIndex = 9
-        Me.cmdAgregar.UseVisualStyleBackColor = True
-        '
-        'cmdEliminar
-        '
-        Me.cmdEliminar.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cmdEliminar.Image = Global.winViajes.My.Resources.Resources.Eliminar16_2
-        Me.cmdEliminar.Location = New System.Drawing.Point(883, 82)
-        Me.cmdEliminar.Name = "cmdEliminar"
-        Me.cmdEliminar.Size = New System.Drawing.Size(30, 29)
-        Me.cmdEliminar.TabIndex = 8
-        Me.cmdEliminar.UseVisualStyleBackColor = True
-        '
-        'dgCuotas
-        '
-        Me.dgCuotas.AllowUserToAddRows = False
-        Me.dgCuotas.AllowUserToDeleteRows = False
-        Me.dgCuotas.AllowUserToResizeRows = False
-        Me.dgCuotas.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-                    Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle3.Font = New System.Drawing.Font("Comic Sans MS", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgCuotas.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle3
-        Me.dgCuotas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgCuotas.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn4, Me.Column6, Me.Column5, Me.Column4, Me.Column7, Me.Column8, Me.Column9, Me.Column10, Me.Column11})
-        Me.dgCuotas.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter
-        Me.dgCuotas.Location = New System.Drawing.Point(5, 14)
-        Me.dgCuotas.Margin = New System.Windows.Forms.Padding(0)
-        Me.dgCuotas.MultiSelect = False
-        Me.dgCuotas.Name = "dgCuotas"
-        Me.dgCuotas.RowHeadersVisible = False
-        Me.dgCuotas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgCuotas.Size = New System.Drawing.Size(868, 97)
-        Me.dgCuotas.TabIndex = 2
-        '
-        'DataGridViewTextBoxColumn4
-        '
-        Me.DataGridViewTextBoxColumn4.DataPropertyName = "CUO_DESDE"
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "MMM / yyyy"
-        Me.DataGridViewTextBoxColumn4.DefaultCellStyle = DataGridViewCellStyle4
-        Me.DataGridViewTextBoxColumn4.HeaderText = "MES INICIO"
-        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        Me.DataGridViewTextBoxColumn4.ReadOnly = True
-        Me.DataGridViewTextBoxColumn4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        '
-        'Column6
-        '
-        Me.Column6.DataPropertyName = "CUO_CANTIDAD"
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle5.Format = "00"
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle5
-        Me.Column6.HeaderText = "CUOTAS"
-        Me.Column6.Name = "Column6"
-        Me.Column6.ReadOnly = True
-        Me.Column6.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column6.Width = 60
-        '
-        'Column5
-        '
-        Me.Column5.DataPropertyName = "CUO_VENC1"
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle6.Format = "00"
-        Me.Column5.DefaultCellStyle = DataGridViewCellStyle6
-        Me.Column5.HeaderText = "1º VEN"
-        Me.Column5.Name = "Column5"
-        Me.Column5.ReadOnly = True
-        Me.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column5.Width = 60
-        '
-        'Column4
-        '
-        Me.Column4.DataPropertyName = "CUO_IMPORTE1"
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle7.Format = "N2"
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle7
-        Me.Column4.HeaderText = "$"
-        Me.Column4.Name = "Column4"
-        Me.Column4.ReadOnly = True
-        Me.Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column4.Width = 50
-        '
-        'Column7
-        '
-        Me.Column7.DataPropertyName = "CUO_VENC2"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle8.Format = "00"
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle8
-        Me.Column7.HeaderText = "2º VEN"
-        Me.Column7.Name = "Column7"
-        Me.Column7.ReadOnly = True
-        Me.Column7.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column7.Width = 60
-        '
-        'Column8
-        '
-        Me.Column8.DataPropertyName = "CUO_IMPORTE2"
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle9.Format = "N2"
-        Me.Column8.DefaultCellStyle = DataGridViewCellStyle9
-        Me.Column8.HeaderText = "$"
-        Me.Column8.Name = "Column8"
-        Me.Column8.ReadOnly = True
-        Me.Column8.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column8.Width = 50
-        '
-        'Column9
-        '
-        Me.Column9.DataPropertyName = "CUO_VENC3"
-        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle10.Format = "00"
-        Me.Column9.DefaultCellStyle = DataGridViewCellStyle10
-        Me.Column9.HeaderText = "3º VEN"
-        Me.Column9.Name = "Column9"
-        Me.Column9.ReadOnly = True
-        Me.Column9.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column9.Width = 60
-        '
-        'Column10
-        '
-        Me.Column10.DataPropertyName = "CUO_IMPORTE3"
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle11.Format = "N2"
-        Me.Column10.DefaultCellStyle = DataGridViewCellStyle11
-        Me.Column10.HeaderText = "$"
-        Me.Column10.Name = "Column10"
-        Me.Column10.ReadOnly = True
-        Me.Column10.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column10.Width = 50
-        '
-        'Column11
-        '
-        Me.Column11.DataPropertyName = "CUO_TOTAL"
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle12.Format = "N2"
-        Me.Column11.DefaultCellStyle = DataGridViewCellStyle12
-        Me.Column11.HeaderText = "TOTAL FINANCIADO"
-        Me.Column11.Name = "Column11"
-        Me.Column11.ReadOnly = True
-        Me.Column11.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column11.Width = 200
-        '
         'grpCuotasFlexibles
         '
         Me.grpCuotasFlexibles.Controls.Add(Me.Label6)
@@ -697,7 +699,7 @@ Partial Class frmCUOTASGenerar
         Me.grpCuotasFlexibles.Location = New System.Drawing.Point(7, 79)
         Me.grpCuotasFlexibles.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
         Me.grpCuotasFlexibles.Name = "grpCuotasFlexibles"
-        Me.grpCuotasFlexibles.Size = New System.Drawing.Size(921, 117)
+        Me.grpCuotasFlexibles.Size = New System.Drawing.Size(921, 75)
         Me.grpCuotasFlexibles.TabIndex = 136
         Me.grpCuotasFlexibles.TabStop = False
         Me.grpCuotasFlexibles.Visible = False
@@ -765,6 +767,16 @@ Partial Class frmCUOTASGenerar
         Me.Label12.TabIndex = 151
         Me.Label12.Text = "Cuotas"
         '
+        'TabPage1
+        '
+        Me.TabPage1.Location = New System.Drawing.Point(4, 24)
+        Me.TabPage1.Name = "TabPage1"
+        Me.TabPage1.Padding = New System.Windows.Forms.Padding(3)
+        Me.TabPage1.Size = New System.Drawing.Size(934, 527)
+        Me.TabPage1.TabIndex = 1
+        Me.TabPage1.Text = "TabPage1"
+        Me.TabPage1.UseVisualStyleBackColor = True
+        '
         'frmCUOTASGenerar
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
@@ -785,13 +797,13 @@ Partial Class frmCUOTASGenerar
         Me.TabControl1.ResumeLayout(False)
         Me.pagDatos.ResumeLayout(False)
         Me.pagDatos.PerformLayout()
+        Me.grpCuotasFijas.ResumeLayout(False)
+        CType(Me.dgCuotas, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpALU.ResumeLayout(False)
         Me.grpALU.PerformLayout()
         CType(Me.cmdNinguno, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.cmdTodos, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.dgALU, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.grpCuotasFijas.ResumeLayout(False)
-        CType(Me.dgCuotas, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpCuotasFlexibles.ResumeLayout(False)
         Me.grpCuotasFlexibles.PerformLayout()
         Me.ResumeLayout(False)
@@ -845,4 +857,5 @@ Partial Class frmCUOTASGenerar
     Friend WithEvents cALU_NUMERO As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents Column3 As System.Windows.Forms.DataGridViewTextBoxColumn
     Friend WithEvents cboALU_TIPO As ABMControles.ComboBoxBase
+    Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
 End Class
