@@ -23,10 +23,8 @@ Public Class frmCUOTASGet
         Me.txtALU_NOMBRE.A_Valor = drDATO("ALU_NOMBRE")
         Me.txtCUO_IMPORTE1.A_Valor = drDATO("CUO_IMPORTE1")
         Me.txtCUO_IMPORTE2.A_Valor = drDATO("CUO_IMPORTE2")
-        Me.txtCUO_IMPORTE3.A_Valor = drDATO("CUO_IMPORTE3")
         Me.txtCUO_VENCIMIENTO1.A_Valor = drDATO("CUO_VENCIMIENTO1")
         Me.txtCUO_VENCIMIENTO2.A_Valor = drDATO("CUO_VENCIMIENTO2")
-        Me.txtCUO_VENCIMIENTO3.A_Valor = drDATO("CUO_VENCIMIENTO3")
         Me.txtCUO_OBSERVACIONES.A_Valor = drDATO("CUO_OBSERVACIONES")
         Me.txtCUO_COBRO_FECHA.A_Valor = drDATO("CUO_COBRO_FECHA")
         Me.txtCUO_COBRO_IMPORTE.A_Valor = drDATO("CUO_COBRO_IMPORTE")
@@ -42,17 +40,14 @@ Public Class frmCUOTASGet
         If XString(drDATO("CON_TIPO"), "MONTO FIJO") <> "MONTO FIJO" Then
             Me.txtCUO_IMPORTE1.Enabled = False
             Me.txtCUO_IMPORTE2.Enabled = False
-            Me.txtCUO_IMPORTE3.Enabled = False
         End If
 
         If Not pEditar Then
             Me.txtCUO_OBSERVACIONES.ReadOnly = True
             Me.txtCUO_IMPORTE1.ReadOnly = True
             Me.txtCUO_IMPORTE2.ReadOnly = True
-            Me.txtCUO_IMPORTE3.ReadOnly = True
             Me.txtCUO_VENCIMIENTO1.ReadOnly = True
             Me.txtCUO_VENCIMIENTO2.ReadOnly = True
-            Me.txtCUO_VENCIMIENTO3.ReadOnly = True
             Me.cboCUO_COBRO_ESTADO.Enabled = False
             Me.cmdAceptar.Enabled = False
         End If
@@ -75,10 +70,10 @@ Public Class frmCUOTASGet
             If Not Me.txtCUO_IMPORTE1.ReadOnly Then
                 drDATO("CUO_IMPORTE1") = Me.txtCUO_IMPORTE1.A_Valor(DBNull.Value)
                 drDATO("CUO_IMPORTE2") = Me.txtCUO_IMPORTE2.A_Valor(DBNull.Value)
-                drDATO("CUO_IMPORTE3") = Me.txtCUO_IMPORTE3.A_Valor(DBNull.Value)
+                drDATO("CUO_IMPORTE3") = Me.txtCUO_IMPORTE2.A_Valor(DBNull.Value)
                 drDATO("CUO_VENCIMIENTO1") = Me.txtCUO_VENCIMIENTO1.A_Valor(DBNull.Value)
                 drDATO("CUO_VENCIMIENTO2") = Me.txtCUO_VENCIMIENTO2.A_Valor(DBNull.Value)
-                drDATO("CUO_VENCIMIENTO3") = Me.txtCUO_VENCIMIENTO3.A_Valor(DBNull.Value)
+                drDATO("CUO_VENCIMIENTO3") = Me.txtCUO_VENCIMIENTO2.A_Valor(DBNull.Value)
                 drDATO("CUO_OBSERVACIONES") = Me.txtCUO_OBSERVACIONES.A_Valor(DBNull.Value)
                 'drDATO("CUO_COBRO_ESTADO") = Me.cboCUO_COBRO_ESTADO.A_Valor(DBNull.Value)
                 Math.Abs(oDATO.abmREPLACE(drDATO))                
@@ -133,20 +128,7 @@ Public Class frmCUOTASGet
             End If
         End If
 
-        If Me.txtCUO_VENCIMIENTO3.A_Valor Is Nothing Then
-            MessageBox.Show("Debe ingresar la fecha del 3º vencimiento", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            Me.txtCUO_VENCIMIENTO3.Focus()
-            Return False
-        End If
-
-        If XString(drDATO("CON_TIPO"), "MONTO FIJO") = "MONTO FIJO" Then
-            If Me.txtCUO_IMPORTE3.A_Valor Is Nothing Then
-                MessageBox.Show("Debe ingresar el importe del 3º vencimiento", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-                Me.txtCUO_IMPORTE3.Focus()
-                Return False
-            End If
-        End If
-
+        
         If Me.cboCUO_COBRO_ESTADO.A_Valor Is Nothing Then
             MessageBox.Show("Debe seleccionar el estado de cobro", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Me.cboCUO_COBRO_ESTADO.Focus()

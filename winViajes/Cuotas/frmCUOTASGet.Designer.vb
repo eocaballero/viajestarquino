@@ -33,10 +33,6 @@ Partial Class frmCUOTASGet
         Me.Label11 = New System.Windows.Forms.Label
         Me.txtCUO_COBRO_IMPORTE = New ABMControles.TextBoxDouble
         Me.Label13 = New System.Windows.Forms.Label
-        Me.Label9 = New System.Windows.Forms.Label
-        Me.txtCUO_VENCIMIENTO3 = New ABMControles.TextBoxDate
-        Me.Label10 = New System.Windows.Forms.Label
-        Me.txtCUO_IMPORTE3 = New ABMControles.TextBoxDouble
         Me.Label6 = New System.Windows.Forms.Label
         Me.txtCUO_VENCIMIENTO2 = New ABMControles.TextBoxDate
         Me.Label7 = New System.Windows.Forms.Label
@@ -121,10 +117,6 @@ Partial Class frmCUOTASGet
         '
         Me.V.Controls.Add(Me.Label14)
         Me.V.Controls.Add(Me.GroupBox1)
-        Me.V.Controls.Add(Me.Label9)
-        Me.V.Controls.Add(Me.txtCUO_VENCIMIENTO3)
-        Me.V.Controls.Add(Me.Label10)
-        Me.V.Controls.Add(Me.txtCUO_IMPORTE3)
         Me.V.Controls.Add(Me.Label6)
         Me.V.Controls.Add(Me.txtCUO_VENCIMIENTO2)
         Me.V.Controls.Add(Me.Label7)
@@ -188,6 +180,7 @@ Partial Class frmCUOTASGet
         'cboCUO_COBRO_ESTADO
         '
         Me.cboCUO_COBRO_ESTADO.A_BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.cboCUO_COBRO_ESTADO.A_CambiarColor = True
         Me.cboCUO_COBRO_ESTADO.A_CampoMostrar = "NOMBRE"
         Me.cboCUO_COBRO_ESTADO.A_CampoValor = "ID"
         Me.cboCUO_COBRO_ESTADO.A_ComprobarExistencia = True
@@ -214,7 +207,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_COBRO_FECHA
         '
+        Me.txtCUO_COBRO_FECHA.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_COBRO_FECHA.A_AutoCompleteValores = Nothing
         Me.txtCUO_COBRO_FECHA.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_COBRO_FECHA.A_CambiarColor = True
         Me.txtCUO_COBRO_FECHA.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_COBRO_FECHA.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_COBRO_FECHA.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -243,7 +239,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_COBRO_IMPORTE
         '
+        Me.txtCUO_COBRO_IMPORTE.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_COBRO_IMPORTE.A_AutoCompleteValores = Nothing
         Me.txtCUO_COBRO_IMPORTE.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_COBRO_IMPORTE.A_CambiarColor = True
         Me.txtCUO_COBRO_IMPORTE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_COBRO_IMPORTE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_COBRO_IMPORTE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -271,63 +270,6 @@ Partial Class frmCUOTASGet
         Me.Label13.TabIndex = 127
         Me.Label13.Text = "Imp. Pagado"
         '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(344, 69)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(50, 15)
-        Me.Label9.TabIndex = 125
-        Me.Label9.Text = "3º Venc."
-        '
-        'txtCUO_VENCIMIENTO3
-        '
-        Me.txtCUO_VENCIMIENTO3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
-        Me.txtCUO_VENCIMIENTO3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
-        Me.txtCUO_VENCIMIENTO3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
-        Me.txtCUO_VENCIMIENTO3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
-        Me.txtCUO_VENCIMIENTO3.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
-        Me.txtCUO_VENCIMIENTO3.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
-        Me.txtCUO_VENCIMIENTO3.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
-        Me.txtCUO_VENCIMIENTO3.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtCUO_VENCIMIENTO3.ForeColor = System.Drawing.Color.Black
-        Me.txtCUO_VENCIMIENTO3.Location = New System.Drawing.Point(347, 87)
-        Me.txtCUO_VENCIMIENTO3.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
-        Me.txtCUO_VENCIMIENTO3.MaxLength = 10
-        Me.txtCUO_VENCIMIENTO3.Name = "txtCUO_VENCIMIENTO3"
-        Me.txtCUO_VENCIMIENTO3.Size = New System.Drawing.Size(75, 23)
-        Me.txtCUO_VENCIMIENTO3.TabIndex = 9
-        Me.txtCUO_VENCIMIENTO3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label10
-        '
-        Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(429, 69)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(45, 15)
-        Me.Label10.TabIndex = 123
-        Me.Label10.Text = "3º Imp."
-        '
-        'txtCUO_IMPORTE3
-        '
-        Me.txtCUO_IMPORTE3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
-        Me.txtCUO_IMPORTE3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
-        Me.txtCUO_IMPORTE3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
-        Me.txtCUO_IMPORTE3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
-        Me.txtCUO_IMPORTE3.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
-        Me.txtCUO_IMPORTE3.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
-        Me.txtCUO_IMPORTE3.A_Formato = "#,##0.00"
-        Me.txtCUO_IMPORTE3.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
-        Me.txtCUO_IMPORTE3.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtCUO_IMPORTE3.ForeColor = System.Drawing.Color.Black
-        Me.txtCUO_IMPORTE3.Location = New System.Drawing.Point(432, 87)
-        Me.txtCUO_IMPORTE3.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
-        Me.txtCUO_IMPORTE3.MaxLength = 8
-        Me.txtCUO_IMPORTE3.Name = "txtCUO_IMPORTE3"
-        Me.txtCUO_IMPORTE3.Size = New System.Drawing.Size(75, 23)
-        Me.txtCUO_IMPORTE3.TabIndex = 10
-        Me.txtCUO_IMPORTE3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
         'Label6
         '
         Me.Label6.AutoSize = True
@@ -339,7 +281,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_VENCIMIENTO2
         '
+        Me.txtCUO_VENCIMIENTO2.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_VENCIMIENTO2.A_AutoCompleteValores = Nothing
         Me.txtCUO_VENCIMIENTO2.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_VENCIMIENTO2.A_CambiarColor = True
         Me.txtCUO_VENCIMIENTO2.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_VENCIMIENTO2.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_VENCIMIENTO2.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -367,7 +312,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_IMPORTE2
         '
+        Me.txtCUO_IMPORTE2.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE2.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE2.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE2.A_CambiarColor = True
         Me.txtCUO_IMPORTE2.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE2.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE2.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -396,7 +344,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_VENCIMIENTO1
         '
+        Me.txtCUO_VENCIMIENTO1.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_VENCIMIENTO1.A_AutoCompleteValores = Nothing
         Me.txtCUO_VENCIMIENTO1.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_VENCIMIENTO1.A_CambiarColor = True
         Me.txtCUO_VENCIMIENTO1.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_VENCIMIENTO1.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_VENCIMIENTO1.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -415,7 +366,10 @@ Partial Class frmCUOTASGet
         '
         'txtALU_NOMBRE
         '
+        Me.txtALU_NOMBRE.A_AutoCompleteTextos = Nothing
+        Me.txtALU_NOMBRE.A_AutoCompleteValores = Nothing
         Me.txtALU_NOMBRE.A_BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtALU_NOMBRE.A_CambiarColor = True
         Me.txtALU_NOMBRE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtALU_NOMBRE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtALU_NOMBRE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -443,7 +397,10 @@ Partial Class frmCUOTASGet
         '
         'txtCON_NOMBRE
         '
+        Me.txtCON_NOMBRE.A_AutoCompleteTextos = Nothing
+        Me.txtCON_NOMBRE.A_AutoCompleteValores = Nothing
         Me.txtCON_NOMBRE.A_BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtCON_NOMBRE.A_CambiarColor = True
         Me.txtCON_NOMBRE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCON_NOMBRE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCON_NOMBRE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -462,7 +419,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_NUMERO
         '
+        Me.txtCUO_NUMERO.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_NUMERO.A_AutoCompleteValores = Nothing
         Me.txtCUO_NUMERO.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_NUMERO.A_CambiarColor = True
         Me.txtCUO_NUMERO.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_NUMERO.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_NUMERO.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -492,7 +452,10 @@ Partial Class frmCUOTASGet
         '
         'txtALU_CUOTAS
         '
+        Me.txtALU_CUOTAS.A_AutoCompleteTextos = Nothing
+        Me.txtALU_CUOTAS.A_AutoCompleteValores = Nothing
         Me.txtALU_CUOTAS.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtALU_CUOTAS.A_CambiarColor = True
         Me.txtALU_CUOTAS.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtALU_CUOTAS.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtALU_CUOTAS.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -522,7 +485,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_IMPORTE1
         '
+        Me.txtCUO_IMPORTE1.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_IMPORTE1.A_AutoCompleteValores = Nothing
         Me.txtCUO_IMPORTE1.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
+        Me.txtCUO_IMPORTE1.A_CambiarColor = True
         Me.txtCUO_IMPORTE1.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_IMPORTE1.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_IMPORTE1.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -551,7 +517,10 @@ Partial Class frmCUOTASGet
         '
         'txtCOL_NOMBRE
         '
+        Me.txtCOL_NOMBRE.A_AutoCompleteTextos = Nothing
+        Me.txtCOL_NOMBRE.A_AutoCompleteValores = Nothing
         Me.txtCOL_NOMBRE.A_BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
+        Me.txtCOL_NOMBRE.A_CambiarColor = True
         Me.txtCOL_NOMBRE.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCOL_NOMBRE.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCOL_NOMBRE.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -570,7 +539,10 @@ Partial Class frmCUOTASGet
         '
         'txtCUO_OBSERVACIONES
         '
+        Me.txtCUO_OBSERVACIONES.A_AutoCompleteTextos = Nothing
+        Me.txtCUO_OBSERVACIONES.A_AutoCompleteValores = Nothing
         Me.txtCUO_OBSERVACIONES.A_BackColor = System.Drawing.Color.White
+        Me.txtCUO_OBSERVACIONES.A_CambiarColor = True
         Me.txtCUO_OBSERVACIONES.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
         Me.txtCUO_OBSERVACIONES.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
         Me.txtCUO_OBSERVACIONES.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
@@ -665,10 +637,6 @@ Partial Class frmCUOTASGet
     Friend WithEvents txtCUO_COBRO_FECHA As ABMControles.TextBoxDate
     Friend WithEvents Label13 As System.Windows.Forms.Label
     Friend WithEvents txtCUO_COBRO_IMPORTE As ABMControles.TextBoxDouble
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents txtCUO_VENCIMIENTO3 As ABMControles.TextBoxDate
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents txtCUO_IMPORTE3 As ABMControles.TextBoxDouble
     Friend WithEvents Label6 As System.Windows.Forms.Label
     Friend WithEvents txtCUO_VENCIMIENTO2 As ABMControles.TextBoxDate
     Friend WithEvents Label7 As System.Windows.Forms.Label

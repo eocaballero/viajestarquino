@@ -28,6 +28,8 @@ Partial Class frmCUOTASGenerarDetalle
         Me.TabControl1 = New System.Windows.Forms.TabControl
         Me.V = New System.Windows.Forms.TabPage
         Me.dgDatos = New System.Windows.Forms.DataGridView
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCUO_SALDO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.chkEscalonadas = New System.Windows.Forms.CheckBox
         Me.Label3 = New System.Windows.Forms.Label
         Me.txtTotal = New ABMControles.TextBoxDouble
@@ -38,12 +40,8 @@ Partial Class frmCUOTASGenerarDetalle
         Me.txtSaldo = New ABMControles.TextBoxDouble
         Me.rbCuota = New System.Windows.Forms.RadioButton
         Me.rbTotal = New System.Windows.Forms.RadioButton
-        Me.txtCUO_VENC3 = New ABMControles.TextBoxLong
         Me.txtCUO_VENC2 = New ABMControles.TextBoxLong
         Me.txtCUO_VENC1 = New ABMControles.TextBoxLong
-        Me.Label9 = New System.Windows.Forms.Label
-        Me.Label10 = New System.Windows.Forms.Label
-        Me.txtCUO_IMPORTE3 = New ABMControles.TextBoxDouble
         Me.Label11 = New System.Windows.Forms.Label
         Me.Label13 = New System.Windows.Forms.Label
         Me.txtCUO_IMPORTE2 = New ABMControles.TextBoxDouble
@@ -58,8 +56,6 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Label5 = New System.Windows.Forms.Label
         Me.txtCUO_IMPORTE = New ABMControles.TextBoxDouble
         Me.Label12 = New System.Windows.Forms.Label
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.cCUO_SALDO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.TabControl1.SuspendLayout()
@@ -133,12 +129,8 @@ Partial Class frmCUOTASGenerarDetalle
         Me.V.Controls.Add(Me.txtSaldo)
         Me.V.Controls.Add(Me.rbCuota)
         Me.V.Controls.Add(Me.rbTotal)
-        Me.V.Controls.Add(Me.txtCUO_VENC3)
         Me.V.Controls.Add(Me.txtCUO_VENC2)
         Me.V.Controls.Add(Me.txtCUO_VENC1)
-        Me.V.Controls.Add(Me.Label9)
-        Me.V.Controls.Add(Me.Label10)
-        Me.V.Controls.Add(Me.txtCUO_IMPORTE3)
         Me.V.Controls.Add(Me.Label11)
         Me.V.Controls.Add(Me.Label13)
         Me.V.Controls.Add(Me.txtCUO_IMPORTE2)
@@ -177,6 +169,28 @@ Partial Class frmCUOTASGenerarDetalle
         Me.dgDatos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgDatos.Size = New System.Drawing.Size(200, 260)
         Me.dgDatos.TabIndex = 165
+        '
+        'Column5
+        '
+        Me.Column5.DataPropertyName = "CUOTA"
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle1.Format = "N0"
+        DataGridViewCellStyle1.NullValue = "- - -"
+        Me.Column5.DefaultCellStyle = DataGridViewCellStyle1
+        Me.Column5.HeaderText = "CUOTA"
+        Me.Column5.Name = "Column5"
+        Me.Column5.ReadOnly = True
+        Me.Column5.Width = 75
+        '
+        'cCUO_SALDO
+        '
+        Me.cCUO_SALDO.DataPropertyName = "IMPORTE"
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle2.Format = "N2"
+        Me.cCUO_SALDO.DefaultCellStyle = DataGridViewCellStyle2
+        Me.cCUO_SALDO.HeaderText = "IMPORTE"
+        Me.cCUO_SALDO.Name = "cCUO_SALDO"
+        Me.cCUO_SALDO.ReadOnly = True
         '
         'chkEscalonadas
         '
@@ -315,30 +329,6 @@ Partial Class frmCUOTASGenerarDetalle
         Me.rbTotal.TabStop = True
         Me.rbTotal.UseVisualStyleBackColor = True
         '
-        'txtCUO_VENC3
-        '
-        Me.txtCUO_VENC3.A_AutoCompleteTextos = Nothing
-        Me.txtCUO_VENC3.A_AutoCompleteValores = Nothing
-        Me.txtCUO_VENC3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
-        Me.txtCUO_VENC3.A_CambiarColor = True
-        Me.txtCUO_VENC3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
-        Me.txtCUO_VENC3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
-        Me.txtCUO_VENC3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
-        Me.txtCUO_VENC3.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
-        Me.txtCUO_VENC3.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
-        Me.txtCUO_VENC3.A_Formato = "#,##0"
-        Me.txtCUO_VENC3.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
-        Me.txtCUO_VENC3.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtCUO_VENC3.ForeColor = System.Drawing.Color.Black
-        Me.txtCUO_VENC3.Location = New System.Drawing.Point(360, 197)
-        Me.txtCUO_VENC3.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
-        Me.txtCUO_VENC3.MaxLength = 4
-        Me.txtCUO_VENC3.Name = "txtCUO_VENC3"
-        Me.txtCUO_VENC3.Size = New System.Drawing.Size(38, 23)
-        Me.txtCUO_VENC3.TabIndex = 10
-        Me.txtCUO_VENC3.Text = "28"
-        Me.txtCUO_VENC3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
         'txtCUO_VENC2
         '
         Me.txtCUO_VENC2.A_AutoCompleteTextos = Nothing
@@ -386,47 +376,6 @@ Partial Class frmCUOTASGenerarDetalle
         Me.txtCUO_VENC1.TabIndex = 6
         Me.txtCUO_VENC1.Text = "10"
         Me.txtCUO_VENC1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(357, 179)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(50, 15)
-        Me.Label9.TabIndex = 154
-        Me.Label9.Text = "3º Venc."
-        '
-        'Label10
-        '
-        Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(405, 179)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(45, 15)
-        Me.Label10.TabIndex = 153
-        Me.Label10.Text = "3º Imp."
-        '
-        'txtCUO_IMPORTE3
-        '
-        Me.txtCUO_IMPORTE3.A_AutoCompleteTextos = Nothing
-        Me.txtCUO_IMPORTE3.A_AutoCompleteValores = Nothing
-        Me.txtCUO_IMPORTE3.A_BackColor = Global.winViajes.My.MySettings.Default.BackColorObligatorio
-        Me.txtCUO_IMPORTE3.A_CambiarColor = True
-        Me.txtCUO_IMPORTE3.A_DisabledBackColor = Global.winViajes.My.MySettings.Default.BackColorDeshabilitado
-        Me.txtCUO_IMPORTE3.A_DisabledForeColor = Global.winViajes.My.MySettings.Default.ForeColorDeshabilitado
-        Me.txtCUO_IMPORTE3.A_FocusBackColor = Global.winViajes.My.MySettings.Default.BackColorSeleccionado
-        Me.txtCUO_IMPORTE3.A_FocusForeColor = Global.winViajes.My.MySettings.Default.ForeColorSeleccionado
-        Me.txtCUO_IMPORTE3.A_ForeColor = Global.winViajes.My.MySettings.Default.ForeColorObligatorio
-        Me.txtCUO_IMPORTE3.A_Formato = "#,##0.00"
-        Me.txtCUO_IMPORTE3.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
-        Me.txtCUO_IMPORTE3.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtCUO_IMPORTE3.ForeColor = System.Drawing.Color.Black
-        Me.txtCUO_IMPORTE3.Location = New System.Drawing.Point(408, 197)
-        Me.txtCUO_IMPORTE3.Margin = New System.Windows.Forms.Padding(7, 3, 3, 14)
-        Me.txtCUO_IMPORTE3.MaxLength = 8
-        Me.txtCUO_IMPORTE3.Name = "txtCUO_IMPORTE3"
-        Me.txtCUO_IMPORTE3.Size = New System.Drawing.Size(75, 23)
-        Me.txtCUO_IMPORTE3.TabIndex = 11
-        Me.txtCUO_IMPORTE3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label11
         '
@@ -639,28 +588,6 @@ Partial Class frmCUOTASGenerarDetalle
         Me.Label12.TabIndex = 145
         Me.Label12.Text = "Cuotas"
         '
-        'Column5
-        '
-        Me.Column5.DataPropertyName = "CUOTA"
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle1.Format = "N0"
-        DataGridViewCellStyle1.NullValue = "- - -"
-        Me.Column5.DefaultCellStyle = DataGridViewCellStyle1
-        Me.Column5.HeaderText = "CUOTA"
-        Me.Column5.Name = "Column5"
-        Me.Column5.ReadOnly = True
-        Me.Column5.Width = 75
-        '
-        'cCUO_SALDO
-        '
-        Me.cCUO_SALDO.DataPropertyName = "IMPORTE"
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N2"
-        Me.cCUO_SALDO.DefaultCellStyle = DataGridViewCellStyle2
-        Me.cCUO_SALDO.HeaderText = "IMPORTE"
-        Me.cCUO_SALDO.Name = "cCUO_SALDO"
-        Me.cCUO_SALDO.ReadOnly = True
-        '
         'frmCUOTASGenerarDetalle
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
@@ -691,12 +618,8 @@ Partial Class frmCUOTASGenerarDetalle
     Friend WithEvents V As System.Windows.Forms.TabPage
     Friend WithEvents cmdCancelar As System.Windows.Forms.Button
     Friend WithEvents cmdAceptar As System.Windows.Forms.Button
-    Friend WithEvents txtCUO_VENC3 As ABMControles.TextBoxLong
     Friend WithEvents txtCUO_VENC2 As ABMControles.TextBoxLong
     Friend WithEvents txtCUO_VENC1 As ABMControles.TextBoxLong
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents txtCUO_IMPORTE3 As ABMControles.TextBoxDouble
     Friend WithEvents Label11 As System.Windows.Forms.Label
     Friend WithEvents Label13 As System.Windows.Forms.Label
     Friend WithEvents txtCUO_IMPORTE2 As ABMControles.TextBoxDouble

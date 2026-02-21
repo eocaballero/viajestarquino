@@ -85,12 +85,22 @@ Partial Class frmCUOTAS
         Me.TabPage12 = New System.Windows.Forms.TabPage
         Me.tblDatos = New System.Windows.Forms.TableLayoutPanel
         Me.dgDatos = New System.Windows.Forms.DataGridView
+        Me.cCUO_ID = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCIA_NOMBRE = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCON_TIPO = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCUO_SALDO = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.cCUO_COBRO_ESTADO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.tblBotones1 = New System.Windows.Forms.TableLayoutPanel
         Me.cmdAgregar = New System.Windows.Forms.Button
         Me.cmdModificar = New System.Windows.Forms.Button
         Me.cmdEliminar = New System.Windows.Forms.Button
         Me.cmdSalir = New System.Windows.Forms.Button
-        Me.cmdBanco = New System.Windows.Forms.Button
         Me.cmdDeuda = New System.Windows.Forms.Button
         Me.cmdRefinanciar = New System.Windows.Forms.Button
         Me.cmdPDF = New System.Windows.Forms.Button
@@ -111,17 +121,6 @@ Partial Class frmCUOTAS
         Me.cboFiltroColegio = New ABMControles.ComboBoxBase
         Me.dlgCobros = New System.Windows.Forms.OpenFileDialog
         Me.dlgDebitos = New System.Windows.Forms.SaveFileDialog
-        Me.cCUO_ID = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.cCIA_NOMBRE = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.cCON_TIPO = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.cCUO_SALDO = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.cCUO_COBRO_ESTADO = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.TabPage1.SuspendLayout()
         Me.TableLayoutPanel5.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -802,6 +801,118 @@ Partial Class frmCUOTAS
         Me.dgDatos.Size = New System.Drawing.Size(989, 330)
         Me.dgDatos.TabIndex = 0
         '
+        'cCUO_ID
+        '
+        Me.cCUO_ID.DataPropertyName = "CUO_ID"
+        Me.cCUO_ID.HeaderText = "ID"
+        Me.cCUO_ID.Name = "cCUO_ID"
+        Me.cCUO_ID.ReadOnly = True
+        Me.cCUO_ID.Resizable = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.cCUO_ID.Visible = False
+        Me.cCUO_ID.Width = 5
+        '
+        'Column3
+        '
+        Me.Column3.DataPropertyName = "CON_ANO"
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle7.Format = "N0"
+        Me.Column3.DefaultCellStyle = DataGridViewCellStyle7
+        Me.Column3.HeaderText = "AÑO"
+        Me.Column3.Name = "Column3"
+        Me.Column3.ReadOnly = True
+        Me.Column3.Width = 50
+        '
+        'cCIA_NOMBRE
+        '
+        Me.cCIA_NOMBRE.DataPropertyName = "COL_NOMBRE"
+        Me.cCIA_NOMBRE.HeaderText = "COLEGIO"
+        Me.cCIA_NOMBRE.Name = "cCIA_NOMBRE"
+        Me.cCIA_NOMBRE.ReadOnly = True
+        Me.cCIA_NOMBRE.Width = 150
+        '
+        'cCON_TIPO
+        '
+        Me.cCON_TIPO.DataPropertyName = "CON_NOMBRE"
+        Me.cCON_TIPO.HeaderText = "CONTRATO"
+        Me.cCON_TIPO.Name = "cCON_TIPO"
+        Me.cCON_TIPO.ReadOnly = True
+        Me.cCON_TIPO.Width = 150
+        '
+        'Column1
+        '
+        Me.Column1.DataPropertyName = "ALU_NOMBRE"
+        Me.Column1.HeaderText = "ALUMNO"
+        Me.Column1.Name = "Column1"
+        Me.Column1.ReadOnly = True
+        Me.Column1.Width = 200
+        '
+        'Column6
+        '
+        Me.Column6.DataPropertyName = "ALU_CUOTAS"
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle8.Format = "N0"
+        DataGridViewCellStyle8.NullValue = "- - -"
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle8
+        Me.Column6.HeaderText = "PLAN"
+        Me.Column6.Name = "Column6"
+        Me.Column6.ReadOnly = True
+        Me.Column6.Width = 50
+        '
+        'Column5
+        '
+        Me.Column5.DataPropertyName = "CUO_NUMERO"
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle9.Format = "N0"
+        DataGridViewCellStyle9.NullValue = "- - -"
+        Me.Column5.DefaultCellStyle = DataGridViewCellStyle9
+        Me.Column5.HeaderText = "CUOTA"
+        Me.Column5.Name = "Column5"
+        Me.Column5.ReadOnly = True
+        Me.Column5.Width = 50
+        '
+        'cCUO_SALDO
+        '
+        Me.cCUO_SALDO.DataPropertyName = "CUO_SALDO"
+        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle10.Format = "N2"
+        Me.cCUO_SALDO.DefaultCellStyle = DataGridViewCellStyle10
+        Me.cCUO_SALDO.HeaderText = "SALDO"
+        Me.cCUO_SALDO.Name = "cCUO_SALDO"
+        Me.cCUO_SALDO.ReadOnly = True
+        Me.cCUO_SALDO.Width = 75
+        '
+        'Column4
+        '
+        Me.Column4.DataPropertyName = "CUO_COBRO_IMPORTE"
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle11.Format = "N2"
+        DataGridViewCellStyle11.NullValue = "- - -"
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle11
+        Me.Column4.HeaderText = "COBRADO"
+        Me.Column4.Name = "Column4"
+        Me.Column4.ReadOnly = True
+        Me.Column4.Width = 75
+        '
+        'Column2
+        '
+        Me.Column2.DataPropertyName = "CUO_VENCIMIENTO1"
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle12.Format = "d"
+        DataGridViewCellStyle12.NullValue = "- - -"
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle12
+        Me.Column2.HeaderText = "VENC."
+        Me.Column2.Name = "Column2"
+        Me.Column2.ReadOnly = True
+        Me.Column2.Width = 75
+        '
+        'cCUO_COBRO_ESTADO
+        '
+        Me.cCUO_COBRO_ESTADO.DataPropertyName = "CUO_COBRO_ESTADO"
+        Me.cCUO_COBRO_ESTADO.HeaderText = "ESTADO"
+        Me.cCUO_COBRO_ESTADO.Name = "cCUO_COBRO_ESTADO"
+        Me.cCUO_COBRO_ESTADO.ReadOnly = True
+        Me.cCUO_COBRO_ESTADO.Width = 75
+        '
         'tblBotones1
         '
         Me.tblBotones1.BackColor = System.Drawing.SystemColors.ControlDark
@@ -823,7 +934,6 @@ Partial Class frmCUOTAS
         Me.tblBotones1.Controls.Add(Me.cmdModificar, 1, 0)
         Me.tblBotones1.Controls.Add(Me.cmdEliminar, 2, 0)
         Me.tblBotones1.Controls.Add(Me.cmdSalir, 12, 0)
-        Me.tblBotones1.Controls.Add(Me.cmdBanco, 7, 0)
         Me.tblBotones1.Controls.Add(Me.cmdDeuda, 10, 0)
         Me.tblBotones1.Controls.Add(Me.cmdRefinanciar, 4, 0)
         Me.tblBotones1.Controls.Add(Me.cmdPDF, 8, 0)
@@ -896,21 +1006,6 @@ Partial Class frmCUOTAS
         Me.cmdSalir.Text = "Salir"
         Me.cmdSalir.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.cmdSalir.UseVisualStyleBackColor = True
-        '
-        'cmdBanco
-        '
-        Me.cmdBanco.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-                    Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cmdBanco.Image = Global.winViajes.My.Resources.Resources.banCO
-        Me.cmdBanco.ImageAlign = System.Drawing.ContentAlignment.TopCenter
-        Me.cmdBanco.Location = New System.Drawing.Point(533, 3)
-        Me.cmdBanco.Name = "cmdBanco"
-        Me.cmdBanco.Size = New System.Drawing.Size(66, 56)
-        Me.cmdBanco.TabIndex = 0
-        Me.cmdBanco.Text = "Chequera"
-        Me.cmdBanco.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.cmdBanco.UseVisualStyleBackColor = True
         '
         'cmdDeuda
         '
@@ -1226,118 +1321,6 @@ Partial Class frmCUOTAS
         '
         Me.dlgDebitos.Title = "Archivo de Debitos"
         '
-        'cCUO_ID
-        '
-        Me.cCUO_ID.DataPropertyName = "CUO_ID"
-        Me.cCUO_ID.HeaderText = "ID"
-        Me.cCUO_ID.Name = "cCUO_ID"
-        Me.cCUO_ID.ReadOnly = True
-        Me.cCUO_ID.Resizable = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.cCUO_ID.Visible = False
-        Me.cCUO_ID.Width = 5
-        '
-        'Column3
-        '
-        Me.Column3.DataPropertyName = "CON_ANO"
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle7.Format = "N0"
-        Me.Column3.DefaultCellStyle = DataGridViewCellStyle7
-        Me.Column3.HeaderText = "AÑO"
-        Me.Column3.Name = "Column3"
-        Me.Column3.ReadOnly = True
-        Me.Column3.Width = 50
-        '
-        'cCIA_NOMBRE
-        '
-        Me.cCIA_NOMBRE.DataPropertyName = "COL_NOMBRE"
-        Me.cCIA_NOMBRE.HeaderText = "COLEGIO"
-        Me.cCIA_NOMBRE.Name = "cCIA_NOMBRE"
-        Me.cCIA_NOMBRE.ReadOnly = True
-        Me.cCIA_NOMBRE.Width = 150
-        '
-        'cCON_TIPO
-        '
-        Me.cCON_TIPO.DataPropertyName = "CON_NOMBRE"
-        Me.cCON_TIPO.HeaderText = "CONTRATO"
-        Me.cCON_TIPO.Name = "cCON_TIPO"
-        Me.cCON_TIPO.ReadOnly = True
-        Me.cCON_TIPO.Width = 150
-        '
-        'Column1
-        '
-        Me.Column1.DataPropertyName = "ALU_NOMBRE"
-        Me.Column1.HeaderText = "ALUMNO"
-        Me.Column1.Name = "Column1"
-        Me.Column1.ReadOnly = True
-        Me.Column1.Width = 200
-        '
-        'Column6
-        '
-        Me.Column6.DataPropertyName = "ALU_CUOTAS"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle8.Format = "N0"
-        DataGridViewCellStyle8.NullValue = "- - -"
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle8
-        Me.Column6.HeaderText = "PLAN"
-        Me.Column6.Name = "Column6"
-        Me.Column6.ReadOnly = True
-        Me.Column6.Width = 50
-        '
-        'Column5
-        '
-        Me.Column5.DataPropertyName = "CUO_NUMERO"
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle9.Format = "N0"
-        DataGridViewCellStyle9.NullValue = "- - -"
-        Me.Column5.DefaultCellStyle = DataGridViewCellStyle9
-        Me.Column5.HeaderText = "CUOTA"
-        Me.Column5.Name = "Column5"
-        Me.Column5.ReadOnly = True
-        Me.Column5.Width = 50
-        '
-        'cCUO_SALDO
-        '
-        Me.cCUO_SALDO.DataPropertyName = "CUO_SALDO"
-        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle10.Format = "N2"
-        Me.cCUO_SALDO.DefaultCellStyle = DataGridViewCellStyle10
-        Me.cCUO_SALDO.HeaderText = "SALDO"
-        Me.cCUO_SALDO.Name = "cCUO_SALDO"
-        Me.cCUO_SALDO.ReadOnly = True
-        Me.cCUO_SALDO.Width = 75
-        '
-        'Column4
-        '
-        Me.Column4.DataPropertyName = "CUO_COBRO_IMPORTE"
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle11.Format = "N2"
-        DataGridViewCellStyle11.NullValue = "- - -"
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle11
-        Me.Column4.HeaderText = "COBRADO"
-        Me.Column4.Name = "Column4"
-        Me.Column4.ReadOnly = True
-        Me.Column4.Width = 75
-        '
-        'Column2
-        '
-        Me.Column2.DataPropertyName = "CUO_VENCIMIENTO1"
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle12.Format = "d"
-        DataGridViewCellStyle12.NullValue = "- - -"
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle12
-        Me.Column2.HeaderText = "VENC."
-        Me.Column2.Name = "Column2"
-        Me.Column2.ReadOnly = True
-        Me.Column2.Width = 75
-        '
-        'cCUO_COBRO_ESTADO
-        '
-        Me.cCUO_COBRO_ESTADO.DataPropertyName = "CUO_COBRO_ESTADO"
-        Me.cCUO_COBRO_ESTADO.HeaderText = "ESTADO"
-        Me.cCUO_COBRO_ESTADO.Name = "cCUO_COBRO_ESTADO"
-        Me.cCUO_COBRO_ESTADO.ReadOnly = True
-        Me.cCUO_COBRO_ESTADO.Width = 75
-        '
         'frmCUOTAS
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
@@ -1437,7 +1420,6 @@ Partial Class frmCUOTAS
     Friend WithEvents txtFiltroHasta As ABMControles.TextBoxMMYYYY
     Friend WithEvents txtFiltroDesde As ABMControles.TextBoxMMYYYY
     Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents cmdBanco As System.Windows.Forms.Button
     Friend WithEvents dlgCobros As System.Windows.Forms.OpenFileDialog
     Friend WithEvents cmdDeuda As System.Windows.Forms.Button
     Friend WithEvents cmdRefinanciar As System.Windows.Forms.Button

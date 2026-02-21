@@ -163,9 +163,11 @@ Module General
 
         While True
             Try
-
                 oDatos.CADENA_CONEXION = oConf.GetValue("ACCESO A DATOS", "CADENA DE CONEXION", True)
                 oDatos.CADENA_CONEXION = oDatos.CADENA_CONEXION & ""
+                '"database=viajes_db;server=localhost;port=3306;user id=remoto_ver; pwd=PATA123; default command timeout=300;"
+
+                'MsgBox(oDatos.CADENA_CONEXION)
 
                 oDatos.AbrirConexion()
                 bRet = True
@@ -257,6 +259,156 @@ Module General
         Return sRet
 
     End Function
+
+    Public Function Code128A(ByVal input As String) As String
+
+        Dim code128Chars As String = ""
+        For i As Integer = 0 To 106
+            code128Chars &= Chr(i)
+            'If i <= 94 Then
+            '    code128Chars &= Chr(i + 32)
+            'Else
+            '    code128Chars &= Chr(i + 100)
+            'End If
+
+        Next
+
+        Dim values As New List(Of Integer)
+        Dim checksum As Integer = 103 ' Start Code A
+        Dim position As Integer = 1
+        Dim result As String = ""
+
+        'values.Add(MapCode128Char(103)) ' Start Code A
+
+        For Each ch As Char In input
+            Dim val As Integer = Asc(ch)
+            values.Add(val)
+            checksum += val * position
+            position += 1
+        Next
+
+        Dim checksumVal As Integer = checksum Mod 103
+
+        result &= Chr(MapCode128Char(103))
+
+        For Each val As Integer In values
+            result &= code128Chars(val)
+        Next
+
+
+
+        result &= Chr(MapCode128Char(checksumVal))
+        result &= Chr(MapCode128Char(106))
+
+        'values.Add(MapCode128Char(checksumVal))
+        'values.Add(MapCode128Char(106)) ' Stop Code
+
+
+
+        
+
+        Return result
+
+    End Function
+
+    Function StrTo128A(ByVal input As String) As String
+        Dim startChar As Char = Chr(103 + 32) ' Start Code A
+        Dim stopChar As Char = Chr(106 + 32)  ' Stop
+        Dim result As String = input
+        Dim checksum As Integer = Asc(startChar) - 32
+
+        For i As Integer = 1 To result.Length
+            Dim currentChar As Char = result(i - 1)
+            Dim asciiVal As Integer = Asc(currentChar) - 32
+
+            If asciiVal < 0 OrElse asciiVal > 64 Then
+                result = result.Remove(i - 1, 1).Insert(i - 1, Chr(32))
+                asciiVal = 0 ' Chr(32) - 32 = 0
+            End If
+
+            checksum += asciiVal * i
+        Next
+
+        Dim checkChar As Char = Chr((checksum Mod 103) + 32)
+
+        Dim finalResult As String = startChar & result & checkChar & stopChar
+
+        ' Reemplazar caracteres especiales
+        finalResult = finalResult.Replace(Chr(32), Chr(232))
+        finalResult = finalResult.Replace(Chr(127), Chr(192))
+
+        Return finalResult
+    End Function
+
+    Public Function BarCode128(ByVal input As String) As String
+
+        Dim checksum = 203
+        Dim position = 1
+
+        For Each ch As Char In input
+            Dim val As Integer = Asc(ch)
+            checksum += val * position
+            position += 1
+        Next
+
+        Dim checksumVal As Integer = checksum Mod 103
+
+
+        Return Chr(203) + input + Chr(checksumVal) + Chr(206)
+
+
+    End Function
+
+    Function Code128Bueno(ByVal pInput As String) As String
+        Dim x As String = pInput
+        Dim intWeight, intLength, intWtProd As Integer
+        Dim j As Integer
+        Dim arrayData As New List(Of Integer)
+        Dim arraySubst() As String = {"Ã", "Ä", "Å", "Æ", "Ç", "È", "É", "Ê"}
+        Dim nChar As Integer
+        Dim chrString As String
+
+        intLength = x.Length
+        arrayData.Add(103) ' Start Code B
+        intWtProd = 103
+
+        For j = 0 To intLength - 1
+            Dim code128Value As Integer = Asc(x(j)) - 32
+            arrayData.Add(code128Value)
+            intWeight = j + 1
+            intWtProd += intWeight * code128Value
+        Next
+
+        nChar = intWtProd Mod 103
+        arrayData.Add(nChar)
+        arrayData.Add(106) ' Stop Code
+
+        If nChar > 94 Then
+            chrString = arraySubst(nChar - 95)
+        Else
+            chrString = Chr(nChar + 32)
+        End If
+
+        
+        ' Retornar el código 128 como string con caracteres visuales
+        Return "Ì" & x & chrString & "Î"
+
+    End Function
+
+    Private Function MapCode128Char(ByVal value As Integer) As Integer
+        If value >= 0 AndAlso value <= 94 Then
+            ' Mapeo directo: 0-94 -> ASCII 32-126
+            Return (value + 32)
+        ElseIf value >= 95 AndAlso value <= 106 Then
+            ' Mapeo extendido: 95-106 -> ASCII 200-211
+            Return (value + 100)
+        Else
+            Throw New ArgumentOutOfRangeException("El valor de Code128 debe estar entre 0 y 106.")
+        End If
+    End Function
+
+    
+
 
     'Public Function Interleaved2(ByVal cadena As String)
     '    'V 2.0.0

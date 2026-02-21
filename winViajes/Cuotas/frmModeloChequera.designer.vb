@@ -19,24 +19,13 @@ Partial Class frmModeloChequera
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.cmdAceptar = New System.Windows.Forms.Button
         Me.cmdCancelar = New System.Windows.Forms.Button
         Me.SuspendLayout()
-        '
-        'cmdAceptar
-        '
-        Me.cmdAceptar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.cmdAceptar.Location = New System.Drawing.Point(22, 27)
-        Me.cmdAceptar.Name = "cmdAceptar"
-        Me.cmdAceptar.Size = New System.Drawing.Size(86, 27)
-        Me.cmdAceptar.TabIndex = 5
-        Me.cmdAceptar.Text = "Emprender"
-        Me.cmdAceptar.UseVisualStyleBackColor = True
         '
         'cmdCancelar
         '
         Me.cmdCancelar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.cmdCancelar.Location = New System.Drawing.Point(142, 27)
+        Me.cmdCancelar.Location = New System.Drawing.Point(81, 26)
         Me.cmdCancelar.Name = "cmdCancelar"
         Me.cmdCancelar.Size = New System.Drawing.Size(86, 27)
         Me.cmdCancelar.TabIndex = 6
@@ -49,7 +38,6 @@ Partial Class frmModeloChequera
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(250, 77)
         Me.ControlBox = False
-        Me.Controls.Add(Me.cmdAceptar)
         Me.Controls.Add(Me.cmdCancelar)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Name = "frmModeloChequera"
@@ -58,6 +46,5 @@ Partial Class frmModeloChequera
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents cmdAceptar As System.Windows.Forms.Button
     Friend WithEvents cmdCancelar As System.Windows.Forms.Button
 End Class

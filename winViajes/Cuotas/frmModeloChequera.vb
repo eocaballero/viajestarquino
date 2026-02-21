@@ -2,7 +2,7 @@ Public Class frmModeloChequera
 
     Dim sRet As String = ""
 
-    Private Sub cmdAceptar_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmdAceptar.Click
+    Private Sub cmdAceptar_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
 
         sRet = "SIRO"
         Me.DialogResult = Windows.Forms.DialogResult.OK

@@ -65,6 +65,8 @@ Public Class frmLogin
         ' Agregue cualquier inicialización después de la llamada a InitializeComponent() .
         Me.txtClave.CharacterCasing = CharacterCasing.Normal
 
+        Me.Text += " - Versión " & Application.ProductVersion
+
     End Sub
 
     Private Function Validar() As Boolean

@@ -214,7 +214,7 @@ Public Class frmCUOTAS
 
     End Sub
 
-    Private Sub cmdChequera_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmdBanco.Click
+    Private Sub cmdChequera_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
 
         Dim dtAux As DataTable = CType(dgDatos.DataSource, DataTable).Clone
         Dim drRow As DataGridViewRow

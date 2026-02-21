@@ -44,10 +44,10 @@ Public Class frmCUOTASGenerarDetalle
 
         drDATO("CUO_IMPORTE1") = Me.txtCUO_IMPORTE1.A_Valor(DBNull.Value)
         drDATO("CUO_IMPORTE2") = Me.txtCUO_IMPORTE2.A_Valor(DBNull.Value)
-        drDATO("CUO_IMPORTE3") = Me.txtCUO_IMPORTE3.A_Valor(DBNull.Value)
+        drDATO("CUO_IMPORTE3") = Me.txtCUO_IMPORTE2.A_Valor(DBNull.Value)
         drDATO("CUO_VENC1") = Me.txtCUO_VENC1.A_Valor(DBNull.Value)
         drDATO("CUO_VENC2") = Me.txtCUO_VENC2.A_Valor(DBNull.Value)
-        drDATO("CUO_VENC3") = Me.txtCUO_VENC3.A_Valor(DBNull.Value)
+        drDATO("CUO_VENC3") = Me.txtCUO_VENC2.A_Valor(DBNull.Value)
         drDATO("CUO_TOTAL") = Me.txtCUO_TOTAL.A_Valor(DBNull.Value)
         drDATO("CUO_CANTIDAD") = Me.txtCUO_CANTIDAD.A_Valor(DBNull.Value)
         drDATO("CUO_DESDE") = Me.txtCUO_DESDE.A_Valor(DBNull.Value)
@@ -111,25 +111,7 @@ Public Class frmCUOTASGenerarDetalle
             Return False
         End If
 
-        If Me.txtCUO_VENC3.A_Valor Is Nothing Then
-            MessageBox.Show("Debe ingresar el día del 3º vencimiento", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            Me.txtCUO_VENC3.Focus()
-            Return False
-        ElseIf Me.txtCUO_VENC3.A_Valor <= Me.txtCUO_VENC2.A_Valor Then
-            MessageBox.Show("El día del 3º vencimiento debe ser mayor que el del 2º", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            Me.txtCUO_VENC3.Focus()
-            Return False
-        End If
-
-        If Me.txtCUO_IMPORTE3.A_Valor Is Nothing Then
-            MessageBox.Show("Debe ingresar el importe del 3º vencimiento", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            Me.txtCUO_IMPORTE3.Focus()
-            Return False
-        ElseIf Me.txtCUO_IMPORTE3.A_Valor(0) < Me.txtCUO_IMPORTE2.A_Valor(0) Then
-            MessageBox.Show("El importe del 3º vencimiento debe ser mayor o igual que el del 2º", Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            Me.txtCUO_IMPORTE3.Focus()
-            Return False
-        End If
+       
 
         Return True
 
@@ -217,11 +199,11 @@ Public Class frmCUOTASGenerarDetalle
         If Me.txtCUO_IMPORTE.A_Valor(0) > 0 Then
             Me.txtCUO_IMPORTE1.A_Valor = Me.txtCUO_IMPORTE.A_Valor
             Me.txtCUO_IMPORTE2.A_Valor = Me.txtCUO_IMPORTE.A_Valor * (100 + XDouble(libViajes.CONFIGURACIONES.Valor("RECARGO2"), 0)) / 100
-            Me.txtCUO_IMPORTE3.A_Valor = Me.txtCUO_IMPORTE.A_Valor * (100 + XDouble(libViajes.CONFIGURACIONES.Valor("RECARGO3"), 0)) / 100
+
         Else
             Me.txtCUO_IMPORTE1.A_Valor = Nothing
             Me.txtCUO_IMPORTE2.A_Valor = Nothing
-            Me.txtCUO_IMPORTE3.A_Valor = Nothing
+
         End If
 
         bCalculando = False
